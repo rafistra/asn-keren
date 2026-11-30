@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Beranda</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600&display=swap">
+<style>
+body{margin:0}
+a{color:#1d4ed8}a:hover{color:#1e40af}
+button{font-family:Inter,system-ui,sans-serif;cursor:pointer}
+.nav{display:flex}.burger{display:none}
+@media (max-width:1023px){.nav{display:none}.burger{display:inline-flex}.shot{display:none}}
+</style>
+</helmet>
+<div style="background: #ffffff; color: #0f172a; font-family: Inter, system-ui, sans-serif;">
+<header style="position: sticky; top: 0; z-index: 2; background: #ffffff; border-bottom: 1px solid #e2e8f0;">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 24px;">
+<a href="#" aria-label="ASN Keren, ke halaman utama" style="display: inline-flex; align-items: center; gap: 10px; color: #0f172a; text-decoration: none;"><svg width="32" height="32" viewBox="0 0 96 96" aria-hidden="true"><rect x="0" y="0" width="26" height="26" rx="6" fill="#1d4ed8"></rect><rect x="35" y="0" width="26" height="26" rx="6" fill="#1d4ed8"></rect><rect x="70" y="0" width="26" height="26" rx="6" fill="#f59e0b"></rect><path d="M84 0h6a6 6 0 0 1 6 6v6z" fill="#ffffff"></path><rect x="0" y="35" width="26" height="26" rx="6" fill="#1d4ed8"></rect><rect x="35" y="35" width="26" height="26" rx="6" fill="#1d4ed8"></rect><rect x="70" y="35" width="26" height="26" rx="6" fill="#1d4ed8"></rect><rect x="0" y="70" width="26" height="26" rx="6" fill="#1d4ed8"></rect><rect x="35" y="70" width="26" height="26" rx="6" fill="#1d4ed8"></rect><rect x="70" y="70" width="26" height="26" rx="6" fill="#1d4ed8"></rect></svg><span style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -0.02em;">ASN <span style="color: #1d4ed8;">Keren</span></span></a>
+<nav class="nav" aria-label="Menu utama" style="gap: 24px; font-size: 14px; font-weight: 500;">
+<a href="#" style="color: #475569; text-decoration: none;">Info Rekrutmen</a>
+<a href="#" style="color: #475569; text-decoration: none;">Cek Formasi</a>
+<a href="#" style="color: #475569; text-decoration: none;">Paket</a>
+</nav>
+<span style="flex: 1 1 auto;"></span>
+<button type="button" aria-label="Ganti mode tampilan" style="width: 44px; height: 44px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff; display: inline-flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></button>
+<div class="nav" style="gap: 12px;">
+<a href="#" style="height: 44px; padding: 0 16px; border: 1px solid #e2e8f0; border-radius: 8px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; color: #0f172a; text-decoration: none;">Masuk</a>
+<a href="#" style="height: 44px; padding: 0 16px; border-radius: 8px; background: #1d4ed8; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; color: #ffffff; text-decoration: none;">Daftar Gratis</a>
+</div>
+<button class="burger" type="button" aria-label="Buka menu" style="width: 44px; height: 44px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff; align-items: center; justify-content: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
+</header>
+<main>
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px;">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
+<span style="align-self: flex-start; font-size: 13px; font-weight: 600; color: #1d4ed8; padding: 4px 10px; border: 1px solid #e2e8f0; border-radius: 999px;">TWK · TIU · TKP</span>
+<h1 style="margin: 0; font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 44px; line-height: 52px; font-weight: 800; letter-spacing: -0.02em;">Latihan SKD dengan Simulasi CAT seperti Tes Asli</h1>
+<p style="margin: 0; font-size: 18px; line-height: 28px; color: #475569;">TWK, TIU, dan TKP lengkap dengan timer, penilaian, dan passing grade terbaru.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;">
+<a href="#" style="height: 48px; padding: 0 22px; border-radius: 8px; background: #1d4ed8; display: inline-flex; align-items: center; font-size: 16px; font-weight: 600; color: #ffffff; text-decoration: none;">Coba Tryout Gratis</a>
+<a href="#" style="height: 48px; padding: 0 22px; border: 1px solid #e2e8f0; border-radius: 8px; display: inline-flex; align-items: center; font-size: 16px; font-weight: 600; color: #0f172a; text-decoration: none;">Lihat Paket Premium</a>
+</div>
+<p style="margin: 0; font-size: 14px; color: #475569;">2 tryout gratis setelah mendaftar. Tanpa kartu kredit.</p>
+</div>
+<div class="shot" aria-hidden="true" style="flex: 1 1 520px; height: 440px; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.10); position: relative;">
+<div style="width: 1240px; transform: scale(0.45); transform-origin: top left; position: absolute; top: 0; left: 0;">
+<dc-import name="Main" hint-size="1240px,1000px"></dc-import>
+</div>
+</div>
+</section>
+<section style="background: #f8fafc; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px; display: flex; flex-direction: column; gap: 32px;">
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 28px; line-height: 36px; font-weight: 700;">Kenapa ASN Keren</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 10px;">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600;">Simulasi CAT</h3>
+<p style="margin: 0; font-size: 15px; line-height: 24px; color: #475569;">Satu timer untuk semua subtes, navigasi nomor soal, dan tanda ragu-ragu seperti di tempat tes.</p>
+</div>
+<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 10px;">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 5h11a3 3 0 0 1 3 3v12H7a3 3 0 0 1-3-3z"></path><path d="M8 9h6M8 13h6"></path></svg>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600;">Pembahasan Lengkap</h3>
+<p style="margin: 0; font-size: 15px; line-height: 24px; color: #475569;">Setiap soal punya pembahasan, termasuk bobot setiap opsi TKP.</p>
+</div>
+<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 10px;">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 20V11M12 20V5M18 20v-6"></path></svg>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600;">Ranking Peserta</h3>
+<p style="margin: 0; font-size: 15px; line-height: 24px; color: #475569;">Lihat posisi Anda di antara peserta lain pada tryout yang sama.</p>
+</div>
+<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 10px;">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 6l9-3 9 3-9 3z"></path><path d="M7 8v6c0 1.5 2.2 3 5 3s5-1.5 5-3V8"></path></svg>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600;">Modul Belajar</h3>
+<p style="margin: 0; font-size: 15px; line-height: 24px; color: #475569;">Materi per topik TWK, TIU, dan TKP, terhubung dengan topik terlemah Anda.</p>
+</div>
+</div>
+</div>
+</section>
+<section style="max-width: 1200px; margin: 0 auto; padding: 64px 24px; display: flex; flex-direction: column; gap: 32px;">
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 28px; line-height: 36px; font-weight: 700;">Pilih Paket</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 880px;">
+<div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 16px;">
+<div style="font-size: 18px; font-weight: 600;">Gratis</div>
+<div style="font-size: 32px; line-height: 40px; font-weight: 700;">Rp0</div>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 28px; color: #0f172a;">
+<li>2 tryout SKD lengkap</li>
+<li>Skor per subtes dan ranking</li>
+<li>Contoh pembahasan</li>
+</ul>
+<a href="#" style="margin-top: auto; height: 48px; border: 1px solid #e2e8f0; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #0f172a; text-decoration: none;">Daftar Gratis</a>
+</div>
+<div style="border: 2px solid #7c3aed; border-radius: 12px; padding: 27px; display: flex; flex-direction: column; gap: 16px; position: relative;">
+<span style="position: absolute; top: -13px; left: 24px; background: #7c3aed; color: #ffffff; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 4px;">Paling Lengkap</span>
+<div style="font-size: 18px; font-weight: 600;">Premium</div>
+<div><span style="font-size: 32px; line-height: 40px; font-weight: 700;">Rp50.000</span><span style="font-size: 15px; color: #475569;"> / 12 bulan</span></div>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 28px; color: #0f172a;">
+<li>2 tryout gratis + 10 tryout premium</li>
+<li>Pembahasan lengkap semua soal</li>
+<li>Modul belajar TWK, TIU, TKP</li>
+<li>Analisis topik terlemah</li>
+</ul>
+<a href="#" style="margin-top: auto; height: 48px; border-radius: 8px; background: #1d4ed8; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #ffffff; text-decoration: none;">Lihat Paket Premium</a>
+</div>
+</div>
+</section>
+<section style="background: #f8fafc; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px; display: flex; flex-direction: column; gap: 24px;">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 28px; line-height: 36px; font-weight: 700;">Info Rekrutmen Terbaru</h2>
+<a href="#" style="font-size: 15px; font-weight: 600;">Lihat Semua</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+<a href="#" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #0f172a;"><span style="font-size: 12px; font-weight: 600; color: #0369a1;">PENGUMUMAN</span><span style="font-size: 17px; line-height: 24px; font-weight: 600;">[JUDUL PENGUMUMAN RESMI]</span><span style="font-size: 13px; color: #475569;">[TANGGAL TERBIT]</span></a>
+<a href="#" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #0f172a;"><span style="font-size: 12px; font-weight: 600; color: #0369a1;">JADWAL</span><span style="font-size: 17px; line-height: 24px; font-weight: 600;">[JADWAL SELEKSI DARI SUMBER RESMI]</span><span style="font-size: 13px; color: #475569;">[TANGGAL TERBIT]</span></a>
+<a href="#" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #0f172a;"><span style="font-size: 12px; font-weight: 600; color: #0369a1;">TIPS</span><span style="font-size: 17px; line-height: 24px; font-weight: 600;">Cara membagi waktu saat mengerjakan SKD</span><span style="font-size: 13px; color: #475569;">[TANGGAL TERBIT]</span></a>
+</div>
+</div>
+</section>
+<section style="max-width: 1200px; margin: 0 auto; padding: 64px 24px;">
+<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px;">
+<div style="flex: 1 1 360px; min-width: 0;">
+<h2 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 700;">Cari formasi yang sesuai jurusan Anda</h2>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 24px; color: #475569;">Saring berdasarkan jenjang pendidikan, instansi, dan lokasi penempatan.</p>
+</div>
+<a href="#" style="height: 48px; padding: 0 22px; border-radius: 8px; background: #1d4ed8; display: inline-flex; align-items: center; font-size: 15px; font-weight: 600; color: #ffffff; text-decoration: none;">Cek Formasi</a>
+</div>
+</section>
+<section style="max-width: 880px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-direction: column; gap: 16px;">
+<h2 style="margin: 0 0 8px; font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 28px; line-height: 36px; font-weight: 700;">Pertanyaan Umum</h2>
+<details open style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px;"><summary style="font-size: 16px; font-weight: 600; cursor: pointer;">Apakah tryout gratisnya benar-benar gratis?</summary><p style="margin: 12px 0 0; font-size: 15px; line-height: 24px; color: #475569;">Ya. Setelah mendaftar dan memverifikasi email, Anda bisa mengerjakan 2 tryout SKD lengkap, melihat skor per subtes, ranking, dan beberapa contoh pembahasan.</p></details>
+<details style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px;"><summary style="font-size: 16px; font-weight: 600; cursor: pointer;">Apa bedanya paket Gratis dan Premium?</summary></details>
+<details style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px;"><summary style="font-size: 16px; font-weight: 600; cursor: pointer;">Bagaimana cara mengaktifkan Paket Premium?</summary></details>
+<details style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px;"><summary style="font-size: 16px; font-weight: 600; cursor: pointer;">Apakah penilaiannya sama dengan tes BKN?</summary></details>
+<details style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px;"><summary style="font-size: 16px; font-weight: 600; cursor: pointer;">Bisakah dikerjakan di HP?</summary></details>
+</section>
+</main>
+<footer style="background: #0f172a; color: #e5e7eb;">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; justify-content: space-between;">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 8px;">
+<span style="display: inline-flex; align-items: center; gap: 10px;"><svg width="32" height="32" viewBox="0 0 96 96" aria-hidden="true"><rect x="0" y="0" width="26" height="26" rx="6" fill="#60a5fa"></rect><rect x="35" y="0" width="26" height="26" rx="6" fill="#60a5fa"></rect><rect x="70" y="0" width="26" height="26" rx="6" fill="#fbbf24"></rect><path d="M84 0h6a6 6 0 0 1 6 6v6z" fill="#0f172a"></path><rect x="0" y="35" width="26" height="26" rx="6" fill="#60a5fa"></rect><rect x="35" y="35" width="26" height="26" rx="6" fill="#60a5fa"></rect><rect x="70" y="35" width="26" height="26" rx="6" fill="#60a5fa"></rect><rect x="0" y="70" width="26" height="26" rx="6" fill="#60a5fa"></rect><rect x="35" y="70" width="26" height="26" rx="6" fill="#60a5fa"></rect><rect x="70" y="70" width="26" height="26" rx="6" fill="#60a5fa"></rect></svg><span style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; color: #e5e7eb;">ASN <span style="color: #60a5fa;">Keren</span></span></span>
+<span style="font-size: 13px; line-height: 20px; color: #9ca3af;">ASN Keren tidak berafiliasi dengan BKN atau KemenPAN-RB.</span>
+</div>
+<nav aria-label="Tautan kaki" style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px;">
+<a href="#" style="color: #e5e7eb;">Syarat &amp; Ketentuan</a>
+<a href="#" style="color: #e5e7eb;">Kebijakan Privasi</a>
+<a href="#" style="color: #e5e7eb;">[EMAIL BANTUAN]</a>
+</nav>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2650}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

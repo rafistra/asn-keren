@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Layar CAT · Desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600&display=swap">
+<style>
+body{margin:0}
+a{color:#1d4ed8}a:hover{color:#1e40af}
+button{font-family:Inter,system-ui,sans-serif;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;opacity:0;margin:0}
+</style>
+</helmet>
+<div style="min-height: 1100px; background: {{c.bg}}; color: {{c.text}}; font-family: Inter, system-ui, sans-serif;">
+<header style="position: sticky; top: 0; z-index: 2; background: {{c.surface}}; border-bottom: 1px solid {{c.border}};">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+<div style="flex: 1 1 220px; min-width: 0;">
+<div style="font-size: 16px; line-height: 24px; font-weight: 600;">Tryout SKD #2</div>
+<div style="font-size: 12px; line-height: 16px; color: {{c.muted}};">110 soal · 100 menit · Percobaan ke-1</div>
+</div>
+<div role="timer" aria-label="Sisa waktu 1 jam 23 menit 45 detik" style="display: flex; align-items: center; gap: 8px; padding: 6px 16px; border: 1px solid {{c.border}}; border-radius: 8px; background: {{c.bg}};">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 20px; line-height: 28px; font-weight: 600;">01:23:45</span>
+</div>
+<div style="flex: 1 1 220px; display: flex; justify-content: flex-end; align-items: center; gap: 16px;">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: {{c.muted}};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{c.success}}" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Tersimpan</span>
+<button type="button" style="height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: {{c.danger}}; color: {{c.onp}}; font-size: 14px; font-weight: 600;">Akhiri Tes</button>
+</div>
+</div>
+</header>
+<main style="max-width: 1200px; margin: 0 auto; padding: 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start;">
+<section aria-label="Soal" style="flex: 999 1 560px; min-width: 0; background: {{c.surface}}; border: 1px solid {{c.border}}; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 20px;">
+<div style="display: flex; align-items: center; gap: 12px;">
+<span style="font-size: 14px; font-weight: 600;">Soal nomor 12</span>
+<span style="font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; border: 1px solid {{c.border}}; color: {{c.muted}};">TWK</span>
+</div>
+<p style="margin: 0; font-size: 18px; line-height: 28px;">Sikap yang paling mencerminkan pengamalan sila ketiga Pancasila dalam kehidupan bermasyarakat adalah…</p>
+<div role="radiogroup" aria-label="Pilihan jawaban" style="display: flex; flex-direction: column; gap: 10px;">
+<label style="display: flex; gap: 14px; align-items: flex-start; padding: 12px 16px; border: 1px solid {{c.border}}; border-radius: 8px; background: {{c.bg}}; cursor: pointer;"><input class="sr" type="radio" name="jawab"><span style="flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid {{c.muted}}; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600;">A</span><span style="font-size: 18px; line-height: 28px;">Mendahulukan kepentingan pribadi di atas kepentingan kelompok</span></label>
+<label style="display: flex; gap: 14px; align-items: flex-start; padding: 11px 15px; border: 2px solid {{c.primary}}; border-radius: 8px; background: {{c.bg}}; cursor: pointer;"><input class="sr" type="radio" name="jawab" checked><span style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: {{c.primary}}; color: {{c.onp}}; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600;">B</span><span style="font-size: 18px; line-height: 28px;">Mengutamakan persatuan bangsa di atas kepentingan golongan</span></label>
+<label style="display: flex; gap: 14px; align-items: flex-start; padding: 12px 16px; border: 1px solid {{c.border}}; border-radius: 8px; background: {{c.bg}}; cursor: pointer;"><input class="sr" type="radio" name="jawab"><span style="flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid {{c.muted}}; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600;">C</span><span style="font-size: 18px; line-height: 28px;">Memaksakan kehendak kepada tetangga yang berbeda pendapat</span></label>
+<label style="display: flex; gap: 14px; align-items: flex-start; padding: 12px 16px; border: 1px solid {{c.border}}; border-radius: 8px; background: {{c.bg}}; cursor: pointer;"><input class="sr" type="radio" name="jawab"><span style="flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid {{c.muted}}; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600;">D</span><span style="font-size: 18px; line-height: 28px;">Hanya bergaul dengan warga yang berasal dari daerah yang sama</span></label>
+<label style="display: flex; gap: 14px; align-items: flex-start; padding: 12px 16px; border: 1px solid {{c.border}}; border-radius: 8px; background: {{c.bg}}; cursor: pointer;"><input class="sr" type="radio" name="jawab"><span style="flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid {{c.muted}}; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600;">E</span><span style="font-size: 18px; line-height: 28px;">Menyerahkan setiap keputusan bersama kepada ketua RT</span></label>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding-top: 16px; border-top: 1px solid {{c.border}};">
+<button type="button" style="height: 44px; padding: 0 16px; border: 1px solid {{c.border}}; border-radius: 8px; background: {{c.bg}}; color: {{c.text}}; font-size: 14px; font-weight: 600;">‹ Sebelumnya</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 16px; border: 1.5px solid {{c.warning}}; border-radius: 8px; background: {{c.bg}}; color: {{c.warning}}; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"></path></svg>Ragu-ragu</button>
+<button type="button" style="height: 44px; padding: 0 8px; border: 0; background: none; color: {{c.muted}}; font-size: 14px; font-weight: 500;">Hapus Jawaban</button>
+<span style="flex: 1 1 auto;"></span>
+<button type="button" style="height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: {{c.primary}}; color: {{c.onp}}; font-size: 14px; font-weight: 600;">Berikutnya ›</button>
+</div>
+<div style="font-size: 12px; line-height: 16px; color: {{c.muted}};">Pintasan: A–E pilih jawaban · ← → pindah soal · R ragu-ragu</div>
+</section>
+<aside aria-label="Daftar soal" style="flex: 1 1 300px; max-width: 360px; background: {{c.surface}}; border: 1px solid {{c.border}}; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 16px;">
+<div>
+<div style="font-size: 16px; font-weight: 600;">Daftar Soal</div>
+<div style="font-size: 14px; line-height: 20px; color: {{c.muted}}; margin-top: 4px;">Terjawab 28 · Ragu-ragu 2 · Belum 82</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12px; color: {{c.muted}};">
+<span style="display: flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 14px; border-radius: 3px; background: {{c.primary}};"></span>Aktif</span>
+<span style="display: flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 14px; border-radius: 3px; background: {{c.success}};"></span>Terjawab</span>
+<span style="display: flex; align-items: center; gap: 6px;"><span style="position: relative; width: 14px; height: 14px; border-radius: 3px; background: {{c.warning}}; overflow: hidden;"><span style="position: absolute; top: 0; right: 0; border-top: 6px solid {{c.onp}}; border-left: 6px solid transparent;"></span></span>Ragu-ragu</span>
+<span style="display: flex; align-items: center; gap: 6px;"><span style="width: 12px; height: 12px; border-radius: 3px; border: 1px solid {{c.muted}};"></span>Belum</span>
+</div>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: {{c.muted}};">{{g.label}}</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px;">
+<sc-for list="{{g.items}}" as="t" hint-placeholder-count="30">
+<sc-if value="{{t.isA}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Soal {{t.n}}, sedang dibuka" style="height: 36px; border: 0; border-radius: 4px; background: {{c.primary}}; color: {{c.onp}}; font-size: 13px; font-weight: 700; box-shadow: 0 0 0 2px {{c.surface}}, 0 0 0 4px {{c.primary}};">{{t.n}}</button></sc-if>
+<sc-if value="{{t.isS}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Soal {{t.n}}, terjawab" style="height: 36px; border: 0; border-radius: 4px; background: {{c.success}}; color: {{c.onp}}; font-size: 13px; font-weight: 600;">{{t.n}}</button></sc-if>
+<sc-if value="{{t.isR}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Soal {{t.n}}, ragu-ragu" style="position: relative; overflow: hidden; height: 36px; border: 0; border-radius: 4px; background: {{c.warning}}; color: {{c.onp}}; font-size: 13px; font-weight: 600;">{{t.n}}<span style="position: absolute; top: 0; right: 0; border-top: 10px solid {{c.onp}}; border-left: 10px solid transparent;"></span></button></sc-if>
+<sc-if value="{{t.isE}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Soal {{t.n}}, belum dijawab" style="height: 36px; border: 1px solid {{c.muted}}; border-radius: 4px; background: {{c.bg}}; color: {{c.text}}; font-size: 13px; font-weight: 500;">{{t.n}}</button></sc-if>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</aside>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const c = dark
+      ? { bg: '#0b1220', surface: '#111827', border: '#1f2937', text: '#e5e7eb', muted: '#9ca3af', primary: '#60a5fa', onp: '#0b1220', success: '#4ade80', warning: '#fbbf24', danger: '#f87171' }
+      : { bg: '#ffffff', surface: '#f8fafc', border: '#e2e8f0', text: '#0f172a', muted: '#475569', primary: '#1d4ed8', onp: '#ffffff', success: '#15803d', warning: '#b45309', danger: '#b91c1c' };
+    const ragu = [5, 20];
+    const st = (n) => (n === 12 ? 'a' : ragu.indexOf(n) >= 0 ? 'r' : n <= 29 && n !== 13 ? 's' : 'e');
+    const mk = (a, b) => {
+      const out = [];
+      for (let n = a; n <= b; n++) {
+        const s = st(n);
+        out.push({ n: n, isA: s === 'a', isS: s === 's', isR: s === 'r', isE: s === 'e' });
+      }
+      return out;
+    };
+    return {
+      c: c,
+      groups: [
+        { label: 'TWK · 1–30', items: mk(1, 30) },
+        { label: 'TIU · 31–65', items: mk(31, 65) },
+        { label: 'TKP · 66–110', items: mk(66, 110) }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
