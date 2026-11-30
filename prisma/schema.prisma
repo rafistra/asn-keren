@@ -402,3 +402,22 @@ model ProgresBab {
 
   @@unique([userId, babId])
 }
+
+// Singleton pengaturan paket (FR-PKT-008). Selalu id = 1.
+model PengaturanPaket {
+  id            Int      @id @default(1)
+  harga         Int
+  urlProdukLynk String
+  updatedAt     DateTime @updatedAt
+}
+
+// Pengingat masa aktif yang sudah dikirim, agar tidak terkirim ganda (FR-PKT-005).
+model PengingatMasaAktif {
+  id            String   @id @default(cuid())
+  userId        String
+  sisaHari      Int
+  premiumSampai DateTime
+  waktu         DateTime @default(now())
+
+  @@unique([userId, sisaHari, premiumSampai])
+}

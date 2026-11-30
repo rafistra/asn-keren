@@ -1,0 +1,14 @@
+{
+  "_catatan": "perkiraan, ganti dengan payload transaksi uji",
+  "event": "payment.received",
+  "data": {
+    "message_action": "SUCCESS",
+    "message_data": {
+      "refId": "LYNK-8F2K19QX",
+      "totals": { "grandTotal": 50000 },
+      "items": [{ "title": "Paket Premium ASN Keren", "qty": 1, "price": 50000 }],
+      "createdAt": "2026-11-30T10:00:00.000Z"
+    },
+    "message_id": "msg_01JDXK2F7Q9V8A3B4C5D6E7F8G"
+  }
+}

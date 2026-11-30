@@ -22,7 +22,11 @@ export const TOPIK_AWAL = {
   TKP: ["Pelayanan Publik", "Jejaring Kerja", "Sosial Budaya", "Teknologi Informasi dan Komunikasi", "Profesionalisme", "Antiradikalisme"],
 } as const;
 
+// FR-PKT-008: nilai awal pengaturan paket. URL produk diganti Admin setelah produk Lynk.id dibuat.
+export const PENGATURAN_AWAL = { harga: 50000, urlProdukLynk: "https://lynk.id/asnkeren" };
+
 export async function seedKonten(db: Db) {
+  await db.pengaturanPaket.upsert({ where: { id: 1 }, create: { id: 1, ...PENGATURAN_AWAL }, update: {} });
   if ((await db.aturanCat.count()) === 0) {
     await db.aturanCat.create({ data: { ...ATURAN_SKD_2026, aktif: true } });
   }

@@ -66,14 +66,14 @@ Mulai: 30-11-2026.
 
 ## 5. PKT — Paket & Aktivasi
 
-- [ ] FR-PKT-001 — Halaman Paket
-- [ ] FR-PKT-002 — Tautan Pembelian Lynk.id
-- [ ] FR-PKT-003 — Penerimaan Webhook Lynk.id
-- [ ] FR-PKT-004 — Klaim Nomor Transaksi
-- [ ] FR-PKT-005 — Pengingat & Berakhirnya Masa Aktif
-- [ ] FR-PKT-006 — Daftar Transaksi Admin
-- [ ] FR-PKT-007 — Klaim Manual oleh Admin
-- [ ] FR-PKT-008 — Pengaturan Paket
+- [x] FR-PKT-001 — Halaman Paket
+- [x] FR-PKT-002 — Tautan Pembelian Lynk.id
+- [x] FR-PKT-003 — Penerimaan Webhook Lynk.id
+- [x] FR-PKT-004 — Klaim Nomor Transaksi
+- [~] FR-PKT-005 — Pengingat & Berakhirnya Masa Aktif (logika & test selesai; penjadwalan 00.05 WITA di worker, modul Penutup)
+- [x] FR-PKT-006 — Daftar Transaksi Admin
+- [x] FR-PKT-007 — Klaim Manual oleh Admin
+- [x] FR-PKT-008 — Pengaturan Paket
 
 ## 6. MDL — Modul Belajar
 
