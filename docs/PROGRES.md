@@ -123,3 +123,43 @@ Mulai: 30-11-2026.
 ## Catatan sesi
 
 - 30-11-2026: PROGRES.md dibuat. Mulai dari Fondasi.
+- 30-11-2026: Semua modul §11 selesai berurutan (Fondasi → AUT → KON → TRY → HSL → PKT → MDL → BRD → INF → FRM → Penutup).
+
+## Lampiran E PRD sebagai checklist implementasi
+
+- [x] Semua peran di §1.3 punya jalur di aplikasi: Pengunjung (beranda, info, formasi, paket), Peserta Gratis dan Premium (satu akun, status dari `premiumSampai`), Admin (backoffice `/admin`, dibuat lewat seed).
+- [x] Semua level akses §1.4 ditegakkan di server lewat satu fungsi `bolehAkses()` (`lib/akses.ts`): Publik (FR-INF-001, FR-FRM-001), Peserta (FR-HSL-004), Premium termasuk pengecualian Contoh Pembahasan (FR-TRY-001, FR-HSL-002/003/006, FR-MDL-001/002, FR-AUT-012), Draf (RB-KON-001: semua kueri peserta/publik memfilter `TAYANG`).
+- [x] Setiap user story punya FR yang terimplementasi (57 FR, semua `[x]` di atas).
+- [x] Setiap FR punya test yang lulus untuk AC-nya (nama test memuat kode FR), kecuali yang tercatat di "Diuji manual".
+- [x] Setiap halaman di §1.7 dibangun dari blok wireframe-nya; halaman bermockup (Beranda, Dasbor, Layar CAT terang/gelap/mobile, Hasil, Pembahasan, Klaim) dibandingkan lewat tangkapan layar.
+- [x] Tidak ada nomor FR yang terlewat (dicocokkan dengan daftar FR yang diekstrak dari PRD).
+- [ ] Copywriting final sudah tertulis, bukan placeholder — **belum**: dokumen hukum masih memuat placeholder identitas pengelola dan tanggal berlaku (Lampiran F no. 5), dan jawaban FAQ pembayaran di `/paket` ditulis sendiri (lihat KEPUTUSAN.md). Copywriting AC lain disalin persis.
+- [x] State kosong, memuat (skeleton dasbor dan formasi), dan error (alert + "Coba Lagi") memakai komponen §2.4 yang sama di `components/pola/`.
+- [x] Warna dan ukuran memakai token §2.2 (palet Tailwind bawaan dihapus); kontras mengikuti nilai token yang sudah diverifikasi di `tokens.json` untuk terang dan gelap.
+- [x] §1.9 Di Luar Ruang Lingkup dipatuhi: tidak ada SKB/PPPK, aplikasi native, AI di aplikasi, payment gateway, pencocokan email Lynk, sinkronisasi SSCASN, forum, peran penulis terpisah, atau ambang formasi khusus.
+- [ ] Lampiran F kosong — **belum**: lihat "Masih menunggu" di bawah.
+
+## Ringkasan akhir (30-11-2026)
+
+**Selesai**
+
+- 57 dari 57 FR (AUT 13, BRD 5, TRY 8, HSL 6, MDL 3, PKT 8, KON 9, INF 3, FRM 2) beserta aturan bisnisnya.
+- Test: **190 test Vitest** (20 berkas: unit + integrasi terhadap PostgreSQL uji, termasuk klaim bersamaan pada refId yang sama, satu sesi berjalan per peserta, batas 2 sesi login, dan penutupan sesi kedaluwarsa) dan **10 test Playwright** yang mencakup keempat alur inti CLAUDE.md §9. Semua lulus; `pnpm check` hijau.
+- Penutup: worker (`scripts/worker.ts`: tutup sesi tiap menit, kirim ulang email 1/5/15 menit, pengingat masa aktif 00.05 WITA), `Dockerfile` (image app dan worker, sudah diuji `docker build`), `docker-compose.yml` (2 replika app, worker, db, backup 14 hari, Caddy), `Caddyfile`, `docs/DEPLOY.md`, dan uji beban 500 peserta (`scripts/uji-beban.ts`; hasil di DEPLOY.md §9: simpan jawaban p95 121 ms, nol galat, dengan 2 replika).
+
+**Diuji manual / belum bisa diotomasi**
+
+- Alur OAuth Google sungguhan (butuh kredensial Google; konfigurasi penautan akun diuji otomatis).
+- Peringatan bawaan browser saat menutup Layar CAT dan tampilan drawer mobile (lihat bagian "Diuji manual").
+- Uji beban dijalankan di mesin pengembang, belum di VPS 2 vCPU / 4 GB.
+
+**Masih menunggu (CLAUDE.md §12, PRD Lampiran F)**
+
+1. **Payload webhook Lynk.id** — pemetaan ada di `parseLynkPayload()` (`lib/lynk.ts`) dengan fixture perkiraan bertanda `_catatan`. Setelah transaksi uji: ganti fixture, sesuaikan fungsi itu, dan ganti ilustrasi email bukti di `/paket/klaim`. Klaim manual Admin sudah berfungsi tanpa menunggu ini.
+2. **Domain resmi** — semua URL dan alamat email dari env (`APP_URL`, `EMAIL_FROM`, `EMAIL_BANTUAN`, `EMAIL_PRIVASI`, `DOMAIN`); URL produk Lynk.id diatur Admin.
+3. **Rilis kilat sebelum SKD** — belum diputuskan; seluruh lingkup sudah dibangun.
+4. **Formasi khusus** — di luar cakupan rilis pertama (§1.9); penilaian hanya ambang kebutuhan umum.
+5. **Dokumen hukum** — draf dirender apa adanya; identitas pengelola, tanggal berlaku, dan kebijakan pengembalian dana menunggu pemilik produk dan konsultan hukum.
+6. **Penyedia dan lokasi VPS** — DEPLOY.md mengasumsikan VPS di Indonesia.
+7. **Jendela maintenance dan masa beku SKD** — konstanta di `lib/pemeliharaan.ts`, mudah diubah.
+8. Pendaftaran PSE dan pemeriksaan kewajiban Pejabat Pelindungan Data — di luar kode.
