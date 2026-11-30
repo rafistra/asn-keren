@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 import { Prisma } from "@/lib/generated/prisma/client";
 import { hitungSkor, type SoalNilai } from "@/lib/penilaian";
 import { teksHalangMulai } from "@/lib/pemeliharaan";
-import { LABEL_OPSI } from "@/lib/soal";
+import { LABEL_OPSI, type SubtesT } from "@/lib/soal";
 import { pemeliharaanPenghalang } from "@/server/kon/pemeliharaan";
 
 type Pengguna = NonNullable<PenggunaAkses> & { id: string; emailVerified: boolean };
@@ -179,25 +179,40 @@ export async function tutupSesiKedaluwarsa(sekarang = new Date()) {
 }
 
 // ───────────── Layar CAT (FR-TRY-003..006) ─────────────
+// Data soal satu paket sama untuk semua peserta; di-cache singkat agar lonjakan 500 peserta
+// tidak memuat ulang 110 soal dari basis data untuk setiap orang (NFR-007).
+type SoalCat = { nomor: number; soalId: number; subtes: SubtesT; teks: string; opsi: { label: string; teks: string; gambar: string | null }[] };
+const cacheSoal = new Map<string, { waktu: number; soal: SoalCat[] }>();
+const CACHE_SOAL_MS = 60_000;
+
+async function soalPaketCat(paketId: string): Promise<SoalCat[]> {
+  const c = cacheSoal.get(paketId);
+  if (c && Date.now() - c.waktu < CACHE_SOAL_MS) return c.soal;
+  const ps = await db.paketSoal.findMany({
+    where: { paketId },
+    orderBy: { urutan: "asc" },
+    // Hanya kolom yang aman dikirim ke klien: tanpa isKunci, bobot, dan pembahasan.
+    select: { soalId: true, soal: { select: { subtes: true, teks: true, opsi: { orderBy: { label: "asc" }, select: { label: true, teks: true, gambar: true } } } } },
+  });
+  const soal = ps.map((x, i) => ({ nomor: i + 1, soalId: x.soalId, subtes: x.soal.subtes, teks: x.soal.teks, opsi: x.soal.opsi }));
+  cacheSoal.set(paketId, { waktu: Date.now(), soal });
+  return soal;
+}
 
 /**
  * Data untuk Layar CAT. Kunci dan bobot TKP TIDAK disertakan (CLAUDE.md §8 no. 5).
- * Setiap pemuatan mengklaim tab baru; tab lama akan ditolak saat menyimpan.
+ * Tab diklaim terpisah lewat `klaimTab()` saat komponen klien dipasang.
  */
 export async function muatSesiUjian(user: Pengguna, paketId: string, sekarang = new Date()) {
   await tutupJikaKedaluwarsa(user.id, sekarang);
   const s = await db.sesiTryout.findFirst({
     where: { userId: user.id, paketId, status: "BERJALAN" },
-    include: {
-      paket: { include: { aturanCat: true, soal: { orderBy: { urutan: "asc" }, include: { soal: { include: { opsi: { orderBy: { label: "asc" } } } } } } } },
-      jawaban: true,
-    },
+    include: { paket: { select: { nama: true, aturanCat: true } }, jawaban: { select: { soalId: true, opsiLabel: true, ragu: true } } },
   });
   if (!s) {
     const terakhir = await db.sesiTryout.findFirst({ where: { userId: user.id, paketId }, orderBy: { percobaanKe: "desc" }, select: { id: true, status: true, waktuHabis: true } });
     return { status: "tidak-berjalan" as const, sesiTerakhir: terakhir };
   }
-  const jawaban = new Map(s.jawaban.map((j) => [j.soalId, j]));
   return {
     status: "berjalan" as const,
     sesi: {
@@ -207,14 +222,8 @@ export async function muatSesiUjian(user: Pengguna, paketId: string, sekarang = 
       batasWaktu: s.batasWaktu.toISOString(),
       waktuServer: sekarang.toISOString(),
       soalTerakhir: s.soalTerakhir,
-      soal: s.paket.soal.map((ps, i) => ({
-        nomor: i + 1,
-        soalId: ps.soalId,
-        subtes: ps.soal.subtes,
-        teks: ps.soal.teks,
-        opsi: ps.soal.opsi.map((o) => ({ label: o.label, teks: o.teks, gambar: o.gambar })),
-      })),
-      jawaban: Object.fromEntries([...jawaban.values()].map((j) => [j.soalId, { opsi: j.opsiLabel, ragu: j.ragu }])),
+      soal: await soalPaketCat(paketId),
+      jawaban: Object.fromEntries(s.jawaban.map((j) => [j.soalId, { opsi: j.opsiLabel, ragu: j.ragu }])),
     },
   };
 }

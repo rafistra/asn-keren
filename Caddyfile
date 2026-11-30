@@ -1,0 +1,29 @@
+# HTTPS otomatis untuk domain dari env DOMAIN (NFR-003).
+{$DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# Semua replika service `app` ditemukan lewat DNS Docker.
+	reverse_proxy {
+		dynamic a {
+			name app
+			port 3000
+			refresh 10s
+		}
+		lb_policy least_conn
+		health_uri /masuk
+		health_interval 15s
+	}
+}
+
+www.{$DOMAIN} {
+	redir https://{$DOMAIN}{uri} permanent
+}

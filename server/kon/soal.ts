@@ -4,7 +4,7 @@ import type { Prisma } from "@/lib/generated/prisma/client";
 import { BATAS_IMPOR, bacaXlsx, KOLOM_IMPOR, PESAN_BATAS_FILE, validasiBaris, type HasilBaris, type PetaTopik } from "@/lib/impor-soal";
 import { htmlKosong, sanitasiHtml, teksKeHtml } from "@/lib/sanitasi";
 import { normalisasiOpsi, skemaSoal, SUBTES, type SubtesT } from "@/lib/soal";
-import { PER_HALAMAN } from "@/components/pola/Paginasi";
+import { PER_HALAMAN } from "@/lib/paginasi";
 
 export const PESAN_DIPAKAI_TAYANG = "Soal dipakai di paket yang sedang tayang.";
 

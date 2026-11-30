@@ -19,23 +19,35 @@ export async function jadwalkanPemeliharaan(adminId: string, input: unknown, sek
   if (v.mulai <= sekarang) return { ok: false as const, pesan: "Waktu mulai harus di masa depan." };
   if (dalamMasaBeku(v.mulai, v.durasiMenit) && !v.paksa) return { ok: false as const, masaBeku: true, pesan: PESAN_MASA_BEKU };
   const j = await db.pemeliharaan.create({ data: { mulai: v.mulai, durasiMenit: v.durasiMenit, keterangan: v.keterangan } });
+  bersihkanCachePemeliharaan();
   await catatAudit({ adminId, aksi: "JADWALKAN_PEMELIHARAAN", entitas: "Pemeliharaan", entitasId: j.id, data: { mulai: v.mulai.toISOString(), durasiMenit: v.durasiMenit, paksa: Boolean(v.paksa) } });
   return { ok: true as const, id: j.id };
 }
 
 export async function batalkanPemeliharaan(adminId: string, id: string) {
   await db.pemeliharaan.update({ where: { id }, data: { dibatalkan: true } });
+  bersihkanCachePemeliharaan();
   await catatAudit({ adminId, aksi: "BATALKAN_PEMELIHARAAN", entitas: "Pemeliharaan", entitasId: id });
   return { ok: true as const };
 }
 
+// Banner dibaca di setiap halaman; data jadwal di-cache singkat di memori proses.
+let cache: { waktu: number; data: Awaited<ReturnType<typeof db.pemeliharaan.findMany>> } | null = null;
+const CACHE_MS = 30_000;
+export function bersihkanCachePemeliharaan() {
+  cache = null;
+}
+
 /** Jadwal yang belum selesai dan tidak dibatalkan, terdekat lebih dulu. */
 export async function jadwalMendatang(sekarang = new Date()) {
-  const semua = await db.pemeliharaan.findMany({
-    where: { dibatalkan: false, mulai: { gt: new Date(sekarang.getTime() - 120 * 60_000) } },
-    orderBy: { mulai: "asc" },
-  });
-  return semua.filter((p) => p.mulai.getTime() + p.durasiMenit * 60_000 > sekarang.getTime());
+  if (!cache || Date.now() - cache.waktu > CACHE_MS) {
+    const data = await db.pemeliharaan.findMany({
+      where: { dibatalkan: false, mulai: { gt: new Date(Date.now() - 24 * 60 * 60_000) } },
+      orderBy: { mulai: "asc" },
+    });
+    cache = { waktu: Date.now(), data };
+  }
+  return cache.data.filter((p) => p.mulai.getTime() + p.durasiMenit * 60_000 > sekarang.getTime());
 }
 
 export async function bannerAktif(sekarang = new Date()) {

@@ -8,7 +8,7 @@ import { env } from "@/lib/env";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { parseLynkPayload, signatureValid } from "@/lib/lynk";
 import { dariWita, formatTanggal, hitungMasaAktifBaru, isPremium, kurangiMasaAktif, sisaHari, tanggalWita } from "@/lib/waktu";
-import { PER_HALAMAN } from "@/components/pola/Paginasi";
+import { PER_HALAMAN } from "@/lib/paginasi";
 import { PENGATURAN_AWAL } from "@/prisma/seed-konten";
 
 export const PESAN_PKT = {

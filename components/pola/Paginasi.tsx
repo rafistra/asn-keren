@@ -2,7 +2,8 @@ import Link from "next/link";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export const PER_HALAMAN = 20;
+export { PER_HALAMAN } from "@/lib/paginasi";
+import { PER_HALAMAN } from "@/lib/paginasi";
 
 function hrefHalaman(dasar: string, params: Record<string, string | undefined>, h: number) {
   const p = new URLSearchParams();

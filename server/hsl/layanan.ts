@@ -3,7 +3,7 @@ import { bolehAkses, type PenggunaAkses } from "@/lib/akses";
 import { db } from "@/lib/db";
 import { BATAS_TABEL_RANKING, samarkanNama, urutkanRanking, type BarisRanking } from "@/lib/ranking";
 import type { SubtesT } from "@/lib/soal";
-import { PER_HALAMAN } from "@/components/pola/Paginasi";
+import { PER_HALAMAN } from "@/lib/paginasi";
 
 type Pengguna = NonNullable<PenggunaAkses> & { id: string };
 

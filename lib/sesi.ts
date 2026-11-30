@@ -24,8 +24,16 @@ export const ambilSesi = cache(async () => {
   if (!last || Date.now() - new Date(last).getTime() > 60_000) {
     await db.session.update({ where: { id: s.session.id }, data: { lastActiveAt: new Date() } }).catch(() => {});
   }
-  const user = await db.user.findUnique({ where: { id: s.user.id } });
-  if (!user || user.status === "NONAKTIF") return null;
+  // Field tambahan (role, status, premiumSampai, preferensiTema) sudah ikut di user Better Auth,
+  // sehingga tidak perlu kueri pengguna kedua. Akun nonaktif/dihapus tidak punya sesi lagi.
+  const u = s.user as typeof s.user & {
+    role: "PESERTA" | "ADMIN";
+    status: "AKTIF" | "NONAKTIF";
+    premiumSampai: Date | null;
+    preferensiTema: "TERANG" | "GELAP" | "SISTEM";
+  };
+  if (u.status === "NONAKTIF") return null;
+  const user = { ...u, premiumSampai: u.premiumSampai ? new Date(u.premiumSampai) : null };
   return { session: s.session, user, peran: peranDari(user) };
 });
 

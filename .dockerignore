@@ -1,0 +1,12 @@
+node_modules
+.next
+.next-e2e
+.next-build
+.git
+.env
+.env.*
+!.env.example
+uploads
+test-results
+playwright-report
+docs/mockup

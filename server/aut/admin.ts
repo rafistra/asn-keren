@@ -2,7 +2,7 @@
 import { catatAudit } from "@/lib/audit";
 import { db } from "@/lib/db";
 import type { Prisma } from "@/lib/generated/prisma/client";
-import { PER_HALAMAN } from "@/components/pola/Paginasi";
+import { PER_HALAMAN } from "@/lib/paginasi";
 import { formatTanggalAngka, isPremium } from "@/lib/waktu";
 import { hashToken } from "@/lib/auth";
 

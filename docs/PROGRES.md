@@ -70,7 +70,7 @@ Mulai: 30-11-2026.
 - [x] FR-PKT-002 — Tautan Pembelian Lynk.id
 - [x] FR-PKT-003 — Penerimaan Webhook Lynk.id
 - [x] FR-PKT-004 — Klaim Nomor Transaksi
-- [~] FR-PKT-005 — Pengingat & Berakhirnya Masa Aktif (logika & test selesai; penjadwalan 00.05 WITA di worker, modul Penutup)
+- [x] FR-PKT-005 — Pengingat & Berakhirnya Masa Aktif
 - [x] FR-PKT-006 — Daftar Transaksi Admin
 - [x] FR-PKT-007 — Klaim Manual oleh Admin
 - [x] FR-PKT-008 — Pengaturan Paket
@@ -102,12 +102,12 @@ Mulai: 30-11-2026.
 
 ## 10. Penutup
 
-- [ ] Worker: tutup sesi kedaluwarsa (tiap menit)
-- [ ] Worker: pengingat masa aktif 7 dan 1 hari
-- [ ] Worker: percobaan ulang email (1, 5, 15 menit)
-- [ ] Dockerfile, `docker-compose.yml`, Caddyfile
-- [ ] `docs/DEPLOY.md` (VPS, backup harian retensi 14 hari, DNS email)
-- [ ] Uji beban 500 sesi bersamaan (NFR-007)
+- [x] Worker: tutup sesi kedaluwarsa (tiap menit)
+- [x] Worker: pengingat masa aktif 7 dan 1 hari
+- [x] Worker: percobaan ulang email (1, 5, 15 menit)
+- [x] Dockerfile, `docker-compose.yml`, Caddyfile
+- [x] `docs/DEPLOY.md` (VPS, backup harian retensi 14 hari, DNS email)
+- [x] Uji beban 500 sesi bersamaan (NFR-007)
 
 ## Diuji manual
 

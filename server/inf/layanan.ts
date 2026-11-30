@@ -4,7 +4,7 @@ import { catatAudit } from "@/lib/audit";
 import { db } from "@/lib/db";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { htmlKosong, sanitasiHtml } from "@/lib/sanitasi";
-import { PER_HALAMAN } from "@/components/pola/Paginasi";
+import { PER_HALAMAN } from "@/lib/paginasi";
 
 export const KATEGORI = { PENGUMUMAN: "Pengumuman", JADWAL: "Jadwal", TIPS: "Tips" } as const;
 export type Kategori = keyof typeof KATEGORI;

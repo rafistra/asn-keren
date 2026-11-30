@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { bacaXlsx } from "@/lib/impor-soal";
 import { BATAS_FORMASI_BYTE, KOLOM_FORMASI, PESAN_FILE_FORMASI, validasiBarisFormasi, type HasilBarisFormasi } from "@/lib/impor-formasi";
-import { PER_HALAMAN } from "@/components/pola/Paginasi";
+import { PER_HALAMAN } from "@/lib/paginasi";
 
 export async function periodeAktif() {
   return db.periodeFormasi.findFirst({ where: { aktif: true } });

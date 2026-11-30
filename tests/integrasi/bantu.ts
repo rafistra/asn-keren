@@ -1,8 +1,10 @@
 import { db } from "@/lib/db";
 import { auth } from "@/lib/auth";
+import { bersihkanCachePemeliharaan } from "@/server/kon/pemeliharaan";
 
 /** Kosongkan semua tabel aplikasi di basis data uji. */
 export async function kosongkanDb() {
+  bersihkanCachePemeliharaan();
   const tabel = await db.$queryRaw<{ tablename: string }[]>`
     SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename <> '_prisma_migrations'`;
   if (tabel.length === 0) return;

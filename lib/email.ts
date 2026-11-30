@@ -17,6 +17,11 @@ function transport() {
   return transporter;
 }
 
+/** Untuk test: buang transport tersimpan agar konfigurasi SMTP dibaca ulang. */
+export function aturUlangTransport() {
+  transporter = null;
+}
+
 async function kirimLangsung(p: Pesan) {
   await transport().sendMail({ from: env.EMAIL_FROM, to: p.kepada, subject: p.subjek, html: p.html, text: p.teks });
 }
