@@ -15,6 +15,9 @@ const eslintConfig = defineConfig([
   },
   globalIgnores([
     "lib/generated/**",
+    ".next-e2e/**",
+    "test-results/**",
+    "playwright-report/**",
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",

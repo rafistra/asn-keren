@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Cache Components dimatikan: hampir semua halaman bergantung pada sesi (lihat docs/KEPUTUSAN.md).
   cacheComponents: false,
+  // Server e2e memakai folder build terpisah agar bisa berjalan bersama `pnpm dev`.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   output: "standalone",
   serverExternalPackages: ["@node-rs/argon2", "exceljs", "sanitize-html"],
   turbopack: {

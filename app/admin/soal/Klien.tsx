@@ -9,7 +9,7 @@ import { Pilih } from "@/components/pola/Pilih";
 import { StateKosong } from "@/components/pola/StateKosong";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
+import { KotakCentang as Checkbox } from "@/components/pola/KotakCentang";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";

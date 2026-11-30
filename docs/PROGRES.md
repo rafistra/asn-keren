@@ -46,14 +46,14 @@ Mulai: 30-11-2026.
 
 ## 3. TRY — Tryout CAT
 
-- [ ] FR-TRY-001 — Daftar Tryout
-- [ ] FR-TRY-002 — Petunjuk & Mulai Sesi
-- [ ] FR-TRY-003 — Tampilan Soal & Menjawab
-- [ ] FR-TRY-004 — Navigasi Nomor & Ragu-ragu
-- [ ] FR-TRY-005 — Timer & Akhiri Tes
-- [ ] FR-TRY-006 — Autosave & Lanjutkan Sesi
-- [ ] FR-TRY-007 — Ulangi Tryout
-- [ ] FR-TRY-008 — Penilaian
+- [x] FR-TRY-001 — Daftar Tryout
+- [x] FR-TRY-002 — Petunjuk & Mulai Sesi
+- [x] FR-TRY-003 — Tampilan Soal & Menjawab
+- [x] FR-TRY-004 — Navigasi Nomor & Ragu-ragu
+- [x] FR-TRY-005 — Timer & Akhiri Tes
+- [x] FR-TRY-006 — Autosave & Lanjutkan Sesi
+- [x] FR-TRY-007 — Ulangi Tryout
+- [x] FR-TRY-008 — Penilaian
 
 ## 4. HSL — Hasil, Pembahasan & Ranking
 
@@ -114,6 +114,9 @@ Mulai: 30-11-2026.
 (AC yang tidak bisa diotomasi beserta alasannya.)
 
 - FR-AUT-001 — Alur OAuth Google (layar persetujuan, batal, gagal) butuh akun dan kredensial Google sungguhan, sehingga tidak bisa dijalankan di CI. Yang diuji otomatis: konfigurasi penautan akun (RB-AUT-001) dan copywriting pesan. Uji manual: masuk dengan Google untuk email baru, email yang sudah terdaftar lewat email + kata sandi, dan menekan "Batal" di layar Google.
+
+- FR-TRY-006 — Peringatan bawaan browser saat menutup tab: dipicu lewat `beforeunload` dan terlihat di e2e (dialog diterima otomatis saat muat ulang), tetapi isi dialognya dikendalikan browser sehingga tidak bisa dicocokkan teksnya.
+- FR-TRY-004 — Panel nomor sebagai drawer bawah di bawah 1024px: diperiksa manual lewat tangkapan layar 390px (tombol "Daftar Soal" membuka drawer).
 
 ## Catatan sesi
 

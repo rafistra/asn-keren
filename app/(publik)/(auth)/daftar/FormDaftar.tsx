@@ -11,7 +11,7 @@ import { FieldSandi } from "@/components/aut/FieldSandi";
 import { KartuAuth, PemisahAtau } from "@/components/aut/KartuAuth";
 import { TombolGoogle } from "@/components/aut/TombolGoogle";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
+import { KotakCentang as Checkbox } from "@/components/pola/KotakCentang";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PESAN_SANDI, sandiValid, skemaDaftar, type InputDaftar } from "@/lib/validasi/aut";
