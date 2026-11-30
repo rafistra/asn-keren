@@ -28,7 +28,7 @@ export function TombolNomor({
   nomor: number;
   status: StatusNomor;
   ragu?: boolean;
-  onClick: () => void;
+  onClick?: () => void;
   labelStatus?: string;
   /** Penanda Contoh Pembahasan (titik --color-info). */
   contoh?: boolean;
@@ -40,6 +40,7 @@ export function TombolNomor({
     <button
       type="button"
       onClick={onClick}
+      tabIndex={onClick ? undefined : -1}
       aria-label={`Soal ${nomor}, ${labelStatus ?? LABEL_STATUS[status]}${status === "aktif" && ragu ? ", ragu-ragu" : ""}`}
       aria-current={status === "aktif" ? "true" : undefined}
       className={cn(

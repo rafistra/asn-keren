@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   // Server e2e memakai folder build terpisah agar bisa berjalan bersama `pnpm dev`.
   distDir: process.env.NEXT_DIST_DIR || ".next",
   output: "standalone",
+  // Dokumen legal dibaca dari content/ saat runtime.
+  outputFileTracingIncludes: { "/*": ["./content/**/*"] },
   serverExternalPackages: ["@node-rs/argon2", "exceljs", "sanitize-html"],
   turbopack: {
     rules: {

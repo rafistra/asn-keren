@@ -83,11 +83,11 @@ Mulai: 30-11-2026.
 
 ## 7. BRD — Beranda & Dasbor
 
-- [ ] FR-BRD-001 — Beranda Publik
-- [ ] FR-BRD-002 — Halaman Legal
-- [ ] FR-BRD-003 — Dasbor Peserta
-- [ ] FR-BRD-004 — Status Paket di Dasbor
-- [ ] FR-BRD-005 — Header & Navigasi Global
+- [x] FR-BRD-001 — Beranda Publik
+- [x] FR-BRD-002 — Halaman Legal
+- [x] FR-BRD-003 — Dasbor Peserta
+- [x] FR-BRD-004 — Status Paket di Dasbor
+- [x] FR-BRD-005 — Header & Navigasi Global
 
 ## 8. INF — Info Rekrutmen
 

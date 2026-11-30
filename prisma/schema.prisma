@@ -421,3 +421,30 @@ model PengingatMasaAktif {
 
   @@unique([userId, sisaHari, premiumSampai])
 }
+
+// ───────────────────────── INF ─────────────────────────
+
+enum KategoriInfo {
+  PENGUMUMAN
+  JADWAL
+  TIPS
+}
+
+model InfoRekrutmen {
+  id           String       @id @default(cuid())
+  judul        String
+  slug         String       @unique
+  kategori     KategoriInfo
+  ringkasan    String
+  isi          String
+  sumberUrl    String
+  tanggalAcara DateTime?
+  sampul       String?
+  status       StatusKonten @default(DRAF)
+  terbitAt     DateTime?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([status, terbitAt])
+  @@index([kategori, tanggalAcara])
+}
