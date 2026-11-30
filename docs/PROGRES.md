@@ -91,9 +91,9 @@ Mulai: 30-11-2026.
 
 ## 8. INF — Info Rekrutmen
 
-- [ ] FR-INF-001 — Daftar Info Rekrutmen
-- [ ] FR-INF-002 — Detail Info Rekrutmen
-- [ ] FR-INF-003 — Kelola Info Rekrutmen
+- [x] FR-INF-001 — Daftar Info Rekrutmen
+- [x] FR-INF-002 — Detail Info Rekrutmen
+- [x] FR-INF-003 — Kelola Info Rekrutmen
 
 ## 9. FRM — Cek Formasi
 
