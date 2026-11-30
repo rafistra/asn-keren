@@ -18,19 +18,19 @@ Mulai: 30-11-2026.
 
 ## 1. AUT — Autentikasi & Akun
 
-- [ ] FR-AUT-001 — Daftar & Masuk dengan Google
-- [ ] FR-AUT-002 — Daftar dengan Email
-- [ ] FR-AUT-003 — Verifikasi Email
-- [ ] FR-AUT-004 — Masuk dengan Email
-- [ ] FR-AUT-005 — Lupa Kata Sandi
-- [ ] FR-AUT-006 — Batas 2 Sesi Aktif
-- [ ] FR-AUT-007 — Daftar Perangkat Aktif
-- [ ] FR-AUT-008 — Pengaturan Akun
-- [ ] FR-AUT-009 — Keluar
-- [ ] FR-AUT-010 — Kelola Pengguna
-- [ ] FR-AUT-011 — Nonaktifkan & Aktifkan Akun
-- [ ] FR-AUT-012 — Proteksi Route per Peran
-- [ ] FR-AUT-013 — Hak Subjek Data
+- [x] FR-AUT-001 — Daftar & Masuk dengan Google
+- [x] FR-AUT-002 — Daftar dengan Email
+- [x] FR-AUT-003 — Verifikasi Email
+- [x] FR-AUT-004 — Masuk dengan Email
+- [x] FR-AUT-005 — Lupa Kata Sandi
+- [x] FR-AUT-006 — Batas 2 Sesi Aktif
+- [x] FR-AUT-007 — Daftar Perangkat Aktif
+- [x] FR-AUT-008 — Pengaturan Akun
+- [x] FR-AUT-009 — Keluar
+- [x] FR-AUT-010 — Kelola Pengguna
+- [x] FR-AUT-011 — Nonaktifkan & Aktifkan Akun
+- [x] FR-AUT-012 — Proteksi Route per Peran
+- [~] FR-AUT-013 — Hak Subjek Data (ekspor/hapus sesi tryout, jawaban, progres modul ditambahkan saat model TRY/MDL ada)
 
 ## 2. KON — Manajemen Konten
 
@@ -112,6 +112,8 @@ Mulai: 30-11-2026.
 ## Diuji manual
 
 (AC yang tidak bisa diotomasi beserta alasannya.)
+
+- FR-AUT-001 — Alur OAuth Google (layar persetujuan, batal, gagal) butuh akun dan kredensial Google sungguhan, sehingga tidak bisa dijalankan di CI. Yang diuji otomatis: konfigurasi penautan akun (RB-AUT-001) dan copywriting pesan. Uji manual: masuk dengan Google untuk email baru, email yang sudah terdaftar lewat email + kata sandi, dan menekan "Batal" di layar Google.
 
 ## Catatan sesi
 

@@ -43,8 +43,9 @@ model User {
   createdAt      DateTime       @default(now())
   updatedAt      DateTime       @updatedAt
 
-  sessions Session[]
-  accounts Account[]
+  sessions  Session[]
+  accounts  Account[]
+  transaksi TransaksiLynk[]
 
   @@index([createdAt])
   @@map("user")
@@ -159,4 +160,27 @@ model SesiBerakhir {
   waktu     DateTime @default(now())
 
   @@index([waktu])
+}
+
+// ───────────────────────── PKT ─────────────────────────
+
+enum StatusTransaksi {
+  BELUM_DIKLAIM
+  DIKLAIM
+}
+
+model TransaksiLynk {
+  id            String          @id @default(cuid())
+  refId         String          @unique
+  messageId     String          @unique
+  nominal       Int
+  payload       Json
+  diterimaAt    DateTime        @default(now())
+  status        StatusTransaksi @default(BELUM_DIKLAIM)
+  diklaimOlehId String?
+  diklaimOleh   User?           @relation(fields: [diklaimOlehId], references: [id], onDelete: SetNull)
+  diklaimAt     DateTime?
+
+  @@index([status, diterimaAt])
+  @@index([diklaimOlehId])
 }
