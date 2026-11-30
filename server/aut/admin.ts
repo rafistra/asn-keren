@@ -109,11 +109,19 @@ export async function eksporDataPeserta(adminId: string, userId: string) {
       accounts: { select: { providerId: true, createdAt: true } },
       sessions: { select: { createdAt: true, lastActiveAt: true, userAgent: true, ipAddress: true, expiresAt: true } },
       transaksi: { select: { refId: true, nominal: true, diterimaAt: true, diklaimAt: true } },
+      sesiTryout: {
+        orderBy: { mulaiAt: "asc" },
+        select: {
+          id: true, percobaanKe: true, mulaiAt: true, batasWaktu: true, ditutupAt: true, status: true,
+          skorTwk: true, skorTiu: true, skorTkp: true, skorTotal: true, memenuhiPg: true, durasiDetik: true,
+          paket: { select: { nama: true } },
+          jawaban: { select: { soalId: true, opsiLabel: true, ragu: true, updatedAt: true } },
+        },
+      },
+      progresBab: { select: { selesaiAt: true, bab: { select: { judul: true, slug: true } } } },
     },
   });
   if (!u) return null;
-  const tambahan: Record<string, unknown> = {};
-  for (const f of tambahanEkspor) Object.assign(tambahan, await f(userId));
   const data = {
     diekspor: new Date().toISOString(),
     akun: {
@@ -130,16 +138,13 @@ export async function eksporDataPeserta(adminId: string, userId: string) {
     statusPaket: { premiumSampai: u.premiumSampai, aktif: isPremium(u.premiumSampai) },
     sesiLogin: u.sessions,
     transaksiDiklaim: u.transaksi,
-    ...tambahan,
+    sesiTryout: u.sesiTryout.map(({ paket, ...x }) => ({ ...x, paket: paket.nama })),
+    progresModul: u.progresBab.map((p) => ({ bab: p.bab.judul, slug: p.bab.slug, selesaiAt: p.selesaiAt })),
   };
   await catatAudit({ adminId, aksi: "UNDUH_DATA_PESERTA", entitas: "User", entitasId: userId });
   return data;
 }
 
-type Penyumbang = (userId: string) => Promise<Record<string, unknown>>;
-export const tambahanEkspor: Penyumbang[] = [];
-type Penghapus = (tx: Prisma.TransactionClient, userId: string) => Promise<void>;
-export const tambahanHapus: Penghapus[] = [];
 
 /**
  * FR-AUT-013: hapus akun. Sesi login, akun Google, dan progres dihapus;
@@ -154,7 +159,8 @@ export async function hapusAkunPeserta(adminId: string, userId: string, konfirma
     await tx.session.deleteMany({ where: { userId } });
     await tx.account.deleteMany({ where: { userId } });
     await tx.transaksiLynk.updateMany({ where: { diklaimOlehId: userId }, data: { diklaimOlehId: null } });
-    for (const f of tambahanHapus) await f(tx, userId);
+    await tx.progresBab.deleteMany({ where: { userId } });
+    await tx.pengingatMasaAktif.deleteMany({ where: { userId } });
     await tx.user.update({
       where: { id: userId },
       data: {

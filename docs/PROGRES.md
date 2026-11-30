@@ -30,7 +30,7 @@ Mulai: 30-11-2026.
 - [x] FR-AUT-010 — Kelola Pengguna
 - [x] FR-AUT-011 — Nonaktifkan & Aktifkan Akun
 - [x] FR-AUT-012 — Proteksi Route per Peran
-- [~] FR-AUT-013 — Hak Subjek Data (ekspor/hapus sesi tryout, jawaban, progres modul ditambahkan saat model TRY/MDL ada)
+- [x] FR-AUT-013 — Hak Subjek Data
 
 ## 2. KON — Manajemen Konten
 
@@ -77,9 +77,9 @@ Mulai: 30-11-2026.
 
 ## 6. MDL — Modul Belajar
 
-- [ ] FR-MDL-001 — Daftar Modul Belajar
-- [ ] FR-MDL-002 — Materi Bab
-- [ ] FR-MDL-003 — Tandai Selesai
+- [x] FR-MDL-001 — Daftar Modul Belajar
+- [x] FR-MDL-002 — Materi Bab
+- [x] FR-MDL-003 — Tandai Selesai
 
 ## 7. BRD — Beranda & Dasbor
 
@@ -117,6 +117,8 @@ Mulai: 30-11-2026.
 
 - FR-TRY-006 — Peringatan bawaan browser saat menutup tab: dipicu lewat `beforeunload` dan terlihat di e2e (dialog diterima otomatis saat muat ulang), tetapi isi dialognya dikendalikan browser sehingga tidak bisa dicocokkan teksnya.
 - FR-TRY-004 — Panel nomor sebagai drawer bawah di bawah 1024px: diperiksa manual lewat tangkapan layar 390px (tombol "Daftar Soal" membuka drawer).
+
+- FR-AUT-013 — "Penghapusan selesai paling lambat 30 hari, termasuk dari cadangan (retensi 14 hari)": data utama dihapus seketika; salinan di cadangan hilang sendiri setelah 14 hari rotasi backup (lihat `docs/DEPLOY.md`). Ini prosedur operasional, bukan perilaku aplikasi.
 
 ## Catatan sesi
 
