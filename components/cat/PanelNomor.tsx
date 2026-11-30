@@ -2,13 +2,14 @@
 
 import { cn } from "@/lib/utils";
 
-export type StatusNomor = "aktif" | "terjawab" | "ragu" | "belum";
+export type StatusNomor = "aktif" | "terjawab" | "ragu" | "belum" | "salah";
 
 const LABEL_STATUS: Record<StatusNomor, string> = {
   aktif: "sedang dibuka",
   terjawab: "terjawab",
   ragu: "ragu-ragu",
   belum: "belum dijawab",
+  salah: "salah",
 };
 
 /**
@@ -21,12 +22,18 @@ export function TombolNomor({
   ragu,
   onClick,
   labelStatus,
+  contoh,
+  statusDasar,
 }: {
   nomor: number;
   status: StatusNomor;
   ragu?: boolean;
   onClick: () => void;
   labelStatus?: string;
+  /** Penanda Contoh Pembahasan (titik --color-info). */
+  contoh?: boolean;
+  /** Status di balik "aktif", agar warna benar/salah tetap terlihat saat soal dibuka (Pembahasan). */
+  statusDasar?: StatusNomor;
 }) {
   const tampilRagu = status === "ragu" || (status === "aktif" && ragu);
   return (
@@ -37,13 +44,19 @@ export function TombolNomor({
       aria-current={status === "aktif" ? "true" : undefined}
       className={cn(
         "relative inline-flex h-11 min-w-11 items-center justify-center overflow-hidden rounded-sm type-small font-semibold tabular-nums outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-        status === "aktif" && "bg-primary text-on-primary ring-2 ring-primary ring-offset-2 ring-offset-background",
+        status === "aktif" && !statusDasar && "bg-primary text-on-primary",
+        status === "aktif" && "ring-2 ring-primary ring-offset-2 ring-offset-background",
+        statusDasar === "terjawab" && "bg-success text-on-signal",
+        statusDasar === "salah" && "bg-danger text-on-signal",
+        statusDasar === "belum" && "border border-text-muted bg-background text-text",
+        status === "salah" && "bg-danger text-on-signal",
         status === "terjawab" && "bg-success text-on-signal",
         status === "ragu" && "bg-warning text-on-signal",
         status === "belum" && "border border-text-muted bg-background text-text",
       )}
     >
       {nomor}
+      {contoh ? <span aria-hidden className="absolute bottom-1 left-1 size-1.5 rounded-full bg-info ring-1 ring-background" /> : null}
       {tampilRagu ? (
         <span aria-hidden className="absolute top-0 right-0 size-0 border-t-[12px] border-l-[12px] border-t-on-signal border-l-transparent" />
       ) : null}
@@ -76,7 +89,16 @@ export function LegendaNomor() {
   );
 }
 
-export type ItemNomor = { nomor: number; indeks: number; subtes: string; status: StatusNomor; ragu?: boolean; labelStatus?: string };
+export type ItemNomor = {
+  nomor: number;
+  indeks: number;
+  subtes: string;
+  status: StatusNomor;
+  ragu?: boolean;
+  labelStatus?: string;
+  contoh?: boolean;
+  statusDasar?: StatusNomor;
+};
 
 /** Grid nomor dikelompokkan per subtes (FR-TRY-004). */
 export function GridNomor({ item, onPilih }: { item: ItemNomor[]; onPilih: (indeks: number) => void }) {
@@ -90,7 +112,7 @@ export function GridNomor({ item, onPilih }: { item: ItemNomor[]; onPilih: (inde
             <h3 className="type-caption font-semibold tracking-wide text-text-muted">{s}</h3>
             <div className="grid grid-cols-[repeat(auto-fill,minmax(44px,1fr))] gap-1.5">
               {grup.map((x) => (
-                <TombolNomor key={x.nomor} nomor={x.nomor} status={x.status} ragu={x.ragu} labelStatus={x.labelStatus} onClick={() => onPilih(x.indeks)} />
+                <TombolNomor key={x.nomor} {...x} onClick={() => onPilih(x.indeks)} />
               ))}
             </div>
           </div>

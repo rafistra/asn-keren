@@ -57,12 +57,12 @@ Mulai: 30-11-2026.
 
 ## 4. HSL — Hasil, Pembahasan & Ranking
 
-- [ ] FR-HSL-001 — Halaman Hasil
-- [ ] FR-HSL-002 — Pembahasan
-- [ ] FR-HSL-003 — Contoh Pembahasan untuk GRT
-- [ ] FR-HSL-004 — Ranking Tryout
-- [ ] FR-HSL-005 — Riwayat
-- [ ] FR-HSL-006 — Analisis Kelemahan
+- [x] FR-HSL-001 — Halaman Hasil
+- [x] FR-HSL-002 — Pembahasan
+- [x] FR-HSL-003 — Contoh Pembahasan untuk GRT
+- [x] FR-HSL-004 — Ranking Tryout
+- [x] FR-HSL-005 — Riwayat
+- [x] FR-HSL-006 — Analisis Kelemahan
 
 ## 5. PKT — Paket & Aktivasi
 
