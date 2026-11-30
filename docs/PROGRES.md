@@ -34,15 +34,15 @@ Mulai: 30-11-2026.
 
 ## 2. KON — Manajemen Konten
 
-- [ ] FR-KON-001 — Dasbor Admin
-- [ ] FR-KON-002 — Impor Soal dari Excel
-- [ ] FR-KON-003 — Bank Soal
-- [ ] FR-KON-004 — Editor Soal & Status
-- [ ] FR-KON-005 — Kelola Paket Tryout
-- [ ] FR-KON-006 — Aturan CAT
-- [ ] FR-KON-007 — Kelola Modul Belajar
-- [ ] FR-KON-008 — Kelola Topik
-- [ ] FR-KON-009 — Jadwal Pemeliharaan
+- [x] FR-KON-001 — Dasbor Admin
+- [x] FR-KON-002 — Impor Soal dari Excel
+- [x] FR-KON-003 — Bank Soal
+- [x] FR-KON-004 — Editor Soal & Status
+- [x] FR-KON-005 — Kelola Paket Tryout
+- [x] FR-KON-006 — Aturan CAT
+- [x] FR-KON-007 — Kelola Modul Belajar
+- [x] FR-KON-008 — Kelola Topik
+- [x] FR-KON-009 — Jadwal Pemeliharaan
 
 ## 3. TRY — Tryout CAT
 

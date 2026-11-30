@@ -46,6 +46,8 @@ model User {
   sessions  Session[]
   accounts  Account[]
   transaksi TransaksiLynk[]
+  sesiTryout SesiTryout[]
+  progresBab ProgresBab[]
 
   @@index([createdAt])
   @@map("user")
@@ -183,4 +185,220 @@ model TransaksiLynk {
 
   @@index([status, diterimaAt])
   @@index([diklaimOlehId])
+}
+
+// ───────────────────────── KON ─────────────────────────
+
+enum Subtes {
+  TWK
+  TIU
+  TKP
+}
+
+enum StatusKonten {
+  DRAF
+  TAYANG
+}
+
+enum JenisPaket {
+  GRATIS
+  PREMIUM
+}
+
+model Topik {
+  id        String   @id @default(cuid())
+  subtes    Subtes
+  nama      String
+  createdAt DateTime @default(now())
+
+  soal Soal[]
+  bab  BabModul[]
+
+  @@unique([subtes, nama])
+}
+
+// Versi Aturan CAT. Versi yang sudah dipakai paket tidak boleh diubah (RB-KON-004).
+model AturanCat {
+  id             String   @id @default(cuid())
+  nama           String
+  dasarKetentuan String
+  jumlahTwk      Int
+  jumlahTiu      Int
+  jumlahTkp      Int
+  durasiMenit    Int
+  nilaiBenar     Int
+  nilaiSalah     Int
+  pgTwk          Int
+  pgTiu          Int
+  pgTkp          Int
+  aktif          Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  paket PaketTryout[]
+}
+
+model Soal {
+  id         Int          @id @default(autoincrement())
+  subtes     Subtes
+  topikId    String
+  topik      Topik        @relation(fields: [topikId], references: [id], onDelete: Restrict)
+  teks       String
+  pembahasan String
+  status     StatusKonten @default(DRAF)
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+
+  opsi    OpsiSoal[]
+  paket   PaketSoal[]
+  jawaban Jawaban[]
+
+  @@index([subtes, status])
+  @@index([topikId])
+}
+
+model OpsiSoal {
+  id      String  @id @default(cuid())
+  soalId  Int
+  soal    Soal    @relation(fields: [soalId], references: [id], onDelete: Cascade)
+  label   String
+  teks    String
+  gambar  String?
+  isKunci Boolean @default(false)
+  bobot   Int?
+
+  @@unique([soalId, label])
+}
+
+model PaketTryout {
+  id          String       @id @default(cuid())
+  nama        String
+  jenis       JenisPaket
+  aturanCatId String
+  aturanCat   AturanCat    @relation(fields: [aturanCatId], references: [id], onDelete: Restrict)
+  status      StatusKonten @default(DRAF)
+  urutan      Int          @default(0)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  soal PaketSoal[]
+  sesi SesiTryout[]
+
+  @@index([status, urutan])
+}
+
+model PaketSoal {
+  id               String      @id @default(cuid())
+  paketId          String
+  paket            PaketTryout @relation(fields: [paketId], references: [id], onDelete: Cascade)
+  soalId           Int
+  soal             Soal        @relation(fields: [soalId], references: [id], onDelete: Restrict)
+  urutan           Int
+  contohPembahasan Boolean     @default(false)
+
+  @@unique([paketId, soalId])
+  @@index([soalId])
+}
+
+model BabModul {
+  id            String       @id @default(cuid())
+  subtes        Subtes
+  topikId       String
+  topik         Topik        @relation(fields: [topikId], references: [id], onDelete: Restrict)
+  judul         String
+  slug          String       @unique
+  ringkasan     String
+  isi           String
+  estimasiMenit Int
+  status        StatusKonten @default(DRAF)
+  urutan        Int          @default(0)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  progres ProgresBab[]
+
+  @@index([subtes, status, urutan])
+}
+
+model Pemeliharaan {
+  id          String   @id @default(cuid())
+  mulai       DateTime
+  durasiMenit Int
+  keterangan  String
+  dibatalkan  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([mulai])
+}
+
+// ───────────────────────── TRY ─────────────────────────
+
+enum StatusSesi {
+  BERJALAN
+  SELESAI
+}
+
+model SesiTryout {
+  id           String      @id @default(cuid())
+  userId       String
+  user         User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  paketId      String
+  paket        PaketTryout @relation(fields: [paketId], references: [id], onDelete: Restrict)
+  percobaanKe  Int
+  mulaiAt      DateTime    @default(now())
+  // Ditetapkan server saat sesi dibuat: mulaiAt + durasi (FR-TRY-005, RB-TRY-002).
+  batasWaktu   DateTime
+  ditutupAt    DateTime?
+  status       StatusSesi  @default(BERJALAN)
+  waktuHabis   Boolean     @default(false)
+  soalTerakhir Int         @default(0)
+  // Penanda tab aktif untuk mendeteksi sesi yang dibuka di tab lain (FR-TRY-006).
+  tokenTab     String?
+
+  // Hasil permanen (FR-TRY-008, RB-KON-003).
+  skorTwk     Int?
+  skorTiu     Int?
+  skorTkp     Int?
+  skorTotal   Int?
+  memenuhiPg  Boolean?
+  benarTwk    Int?
+  salahTwk    Int?
+  kosongTwk   Int?
+  benarTiu    Int?
+  salahTiu    Int?
+  kosongTiu   Int?
+  kosongTkp   Int?
+  durasiDetik Int?
+
+  jawaban Jawaban[]
+
+  @@unique([userId, paketId, percobaanKe])
+  @@index([paketId, percobaanKe, status])
+  @@index([status, batasWaktu])
+  @@index([userId, ditutupAt])
+}
+
+model Jawaban {
+  id        String     @id @default(cuid())
+  sesiId    String
+  sesi      SesiTryout @relation(fields: [sesiId], references: [id], onDelete: Cascade)
+  soalId    Int
+  soal      Soal       @relation(fields: [soalId], references: [id], onDelete: Restrict)
+  opsiLabel String?
+  ragu      Boolean    @default(false)
+  updatedAt DateTime   @updatedAt
+
+  @@unique([sesiId, soalId])
+}
+
+// ───────────────────────── MDL ─────────────────────────
+
+model ProgresBab {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  babId     String
+  bab       BabModul @relation(fields: [babId], references: [id], onDelete: Cascade)
+  selesaiAt DateTime @default(now())
+
+  @@unique([userId, babId])
 }

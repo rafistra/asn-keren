@@ -39,6 +39,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       className={`${inter.variable} ${jakarta.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <head>
+        {/* Skrip sinkron di <head> agar tema benar sebelum render pertama (tanpa kilatan). */}
         <script dangerouslySetInnerHTML={{ __html: SKRIP_TEMA }} />
       </head>
       <body className="flex min-h-full flex-col">
