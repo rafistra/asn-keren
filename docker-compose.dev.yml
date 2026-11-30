@@ -1,0 +1,24 @@
+# Layanan pendukung untuk pengembangan dan test lokal.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: asnkeren
+      POSTGRES_PASSWORD: asnkeren
+      POSTGRES_DB: asnkeren
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - db-dev:/var/lib/postgresql/data
+      - ./scripts/db-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U asnkeren"]
+      interval: 2s
+      retries: 30
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+volumes:
+  db-dev:

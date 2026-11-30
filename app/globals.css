@@ -1,0 +1,315 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Mode gelap: kelas .dark di <html> atau di subtree (pratinjau editor). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Token design system ASN Keren (docs/design-system/tokens.json, PRD §2.2).
+ * Nama CSS variable sama persis dengan nama token. Palet bawaan Tailwind
+ * dihapus agar komponen hanya bisa memakai warna token.
+ */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-black: #000000; /* hanya untuk overlay dialog */
+
+  --color-primary: #1d4ed8;
+  --color-primary-hover: #1e40af;
+  --color-on-primary: #ffffff;
+  --color-accent: #7c3aed;
+  --color-brand-amber: #f59e0b;
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-danger: #b91c1c;
+  --color-info: #0369a1;
+  --color-on-signal: #ffffff;
+  --color-bg: #ffffff;
+  --color-surface: #f8fafc;
+  --color-border: #e2e8f0;
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+
+  --font-sans: var(--font-inter), Inter, system-ui, sans-serif;
+  --font-display: var(--font-plus-jakarta), "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-4xl: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+}
+
+/* Alias tema shadcn/ui → token. `inline` agar setiap utilitas membaca token langsung. */
+@theme inline {
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-text);
+  --color-card: var(--color-surface);
+  --color-card-foreground: var(--color-text);
+  --color-popover: var(--color-bg);
+  --color-popover-foreground: var(--color-text);
+  --color-primary-foreground: var(--color-on-primary);
+  --color-secondary: var(--color-surface);
+  --color-secondary-foreground: var(--color-text);
+  --color-muted: var(--color-surface);
+  --color-muted-foreground: var(--color-text-muted);
+  --color-accent-foreground: var(--color-on-signal);
+  --color-destructive: var(--color-danger);
+  --color-input: var(--color-text-muted);
+  --color-ring: var(--color-primary);
+  --container-content: var(--content-max-width);
+}
+
+:root,
+.dark,
+.light {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  --text-display: 44px;
+  --text-display--line-height: 52px;
+  --text-wordmark: 21px;
+  --text-wordmark--line-height: 28px;
+  --text-h1: 32px;
+  --text-h1--line-height: 40px;
+  --text-h2: 24px;
+  --text-h2--line-height: 32px;
+  --text-h3: 20px;
+  --text-h3--line-height: 28px;
+  --text-question: 18px;
+  --text-question--line-height: 28px;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-small: 14px;
+  --text-small--line-height: 20px;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-timer: 20px;
+  --text-timer--line-height: 28px;
+
+  --content-max-width: 1200px;
+  --bp-tablet: 768px;
+  --bp-desktop: 1024px;
+
+  /* Variabel tema shadcn/ui dipetakan ke token. */
+  --background: var(--color-bg);
+  --foreground: var(--color-text);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-text);
+  --popover: var(--color-bg);
+  --popover-foreground: var(--color-text);
+  --primary: var(--color-primary);
+  --primary-foreground: var(--color-on-primary);
+  --secondary: var(--color-surface);
+  --secondary-foreground: var(--color-text);
+  --muted: var(--color-surface);
+  --muted-foreground: var(--color-text-muted);
+  --accent: var(--color-accent);
+  --accent-foreground: var(--color-on-signal);
+  --destructive: var(--color-danger);
+  --border: var(--color-border);
+  --input: var(--color-text-muted);
+  --ring: var(--color-primary);
+  --radius: 8px;
+}
+
+.light {
+  --color-primary: #1d4ed8;
+  --color-primary-hover: #1e40af;
+  --color-on-primary: #ffffff;
+  --color-accent: #7c3aed;
+  --color-brand-amber: #f59e0b;
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-danger: #b91c1c;
+  --color-info: #0369a1;
+  --color-on-signal: #ffffff;
+  --color-bg: #ffffff;
+  --color-surface: #f8fafc;
+  --color-border: #e2e8f0;
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  color-scheme: light;
+}
+
+.dark {
+  --color-primary: #60a5fa;
+  --color-primary-hover: #93c5fd;
+  --color-on-primary: #0b1220;
+  --color-accent: #a78bfa;
+  --color-brand-amber: #fbbf24;
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+  --color-info: #38bdf8;
+  --color-on-signal: #0b1220;
+  --color-bg: #0b1220;
+  --color-surface: #111827;
+  --color-border: #1f2937;
+  --color-text: #e5e7eb;
+  --color-text-muted: #9ca3af;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+/* Gaya teks dari token tipografi. Memakai nama type-* agar tidak bentrok dengan utilitas warna text-*. */
+@utility type-display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+@utility type-wordmark {
+  font-family: var(--font-display);
+  font-size: var(--text-wordmark);
+  line-height: var(--text-wordmark--line-height);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+@utility type-h1 {
+  font-size: var(--text-h1);
+  line-height: var(--text-h1--line-height);
+  font-weight: 700;
+}
+@utility type-h2 {
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  font-weight: 600;
+}
+@utility type-h3 {
+  font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
+  font-weight: 600;
+}
+@utility type-question {
+  font-size: var(--text-question);
+  line-height: var(--text-question--line-height);
+  font-weight: 400;
+}
+@utility type-body {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  font-weight: 400;
+}
+@utility type-small {
+  font-size: var(--text-small);
+  line-height: var(--text-small--line-height);
+}
+@utility type-caption {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+}
+@utility type-timer {
+  font-family: var(--font-mono);
+  font-size: var(--text-timer);
+  line-height: var(--text-timer--line-height);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+@utility type-code {
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  line-height: var(--text-small--line-height);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground type-body;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+}
+
+/* Isi rich text (soal, pembahasan, materi, info). HTML sudah disanitasi di server. */
+@layer components {
+  .konten-kaya {
+    overflow-wrap: anywhere;
+  }
+  .konten-kaya > * + * {
+    margin-top: var(--space-3);
+  }
+  .konten-kaya h2 {
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    font-weight: 600;
+    margin-top: var(--space-8);
+  }
+  .konten-kaya h3 {
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    font-weight: 600;
+    margin-top: var(--space-6);
+  }
+  .konten-kaya ul {
+    list-style: disc;
+    padding-left: var(--space-6);
+  }
+  .konten-kaya ol {
+    list-style: decimal;
+    padding-left: var(--space-6);
+  }
+  .konten-kaya a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+  .konten-kaya img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+  }
+  .konten-kaya table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-small);
+  }
+  .konten-kaya th,
+  .konten-kaya td {
+    border: 1px solid var(--color-border);
+    padding: var(--space-2) var(--space-3);
+    text-align: left;
+    vertical-align: top;
+  }
+  .konten-kaya th {
+    background: var(--color-surface);
+    font-weight: 600;
+  }
+  .konten-kaya blockquote,
+  .konten-kaya .contoh-soal {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+  }
+  .konten-kaya .contoh-soal::before {
+    content: "Contoh Soal";
+    display: block;
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+  }
+}

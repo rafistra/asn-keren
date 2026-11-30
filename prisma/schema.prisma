@@ -1,0 +1,162 @@
+// Skema data ASN Keren. Lihat CLAUDE.md §7 dan PRD.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────── AUT ─────────────────────────
+
+enum Role {
+  PESERTA
+  ADMIN
+}
+
+enum StatusAkun {
+  AKTIF
+  NONAKTIF
+}
+
+enum PreferensiTema {
+  TERANG
+  GELAP
+  SISTEM
+}
+
+// Model User/Session/Account/Verification mengikuti skema Better Auth.
+model User {
+  id             String         @id
+  name           String
+  email          String         @unique
+  emailVerified  Boolean        @default(false)
+  image          String?
+  role           Role           @default(PESERTA)
+  status         StatusAkun     @default(AKTIF)
+  premiumSampai  DateTime?
+  preferensiTema PreferensiTema @default(SISTEM)
+  // FR-AUT-013: akun yang dihapus dianonimkan, bukan dihapus barisnya.
+  dihapusAt      DateTime?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  sessions Session[]
+  accounts Account[]
+
+  @@index([createdAt])
+  @@map("user")
+}
+
+model Session {
+  id           String   @id
+  expiresAt    DateTime
+  token        String   @unique
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  ipAddress    String?
+  userAgent    String?
+  lastActiveAt DateTime @default(now())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, lastActiveAt])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+enum JenisPercobaan {
+  MASUK
+  KLAIM
+  KIRIM_VERIFIKASI
+}
+
+// Pencatat percobaan untuk batas laju (FR-AUT-003, FR-AUT-004, FR-PKT-004).
+// Menggantikan PercobaanKlaim di CLAUDE.md §7 dengan satu tabel generik (lihat KEPUTUSAN.md).
+model Percobaan {
+  id       String         @id @default(cuid())
+  jenis    JenisPercobaan
+  kunci    String
+  berhasil Boolean
+  waktu    DateTime       @default(now())
+
+  @@index([jenis, kunci, waktu])
+}
+
+enum StatusEmail {
+  MENUNGGU
+  TERKIRIM
+  GAGAL
+}
+
+// Antrean email gagal kirim untuk dicoba ulang worker (1, 5, 15 menit).
+model EmailKeluar {
+  id         String      @id @default(cuid())
+  kepada     String
+  subjek     String
+  html       String
+  teks       String
+  status     StatusEmail @default(MENUNGGU)
+  percobaan  Int         @default(0)
+  berikutnya DateTime    @default(now())
+  galat      String?
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  @@index([status, berikutnya])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  adminId   String?
+  aksi      String
+  entitas   String
+  entitasId String?
+  data      Json?
+  waktu     DateTime @default(now())
+
+  @@index([entitas, entitasId])
+  @@index([waktu])
+}
+
+// Token sesi yang diakhiri sistem, agar perangkat itu diberi pesan yang tepat (FR-AUT-006).
+model SesiBerakhir {
+  tokenHash String   @id
+  alasan    String
+  waktu     DateTime @default(now())
+
+  @@index([waktu])
+}
