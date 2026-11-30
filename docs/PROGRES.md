@@ -97,8 +97,8 @@ Mulai: 30-11-2026.
 
 ## 9. FRM — Cek Formasi
 
-- [ ] FR-FRM-001 — Pencarian Formasi
-- [ ] FR-FRM-002 — Impor Formasi
+- [x] FR-FRM-001 — Pencarian Formasi
+- [x] FR-FRM-002 — Impor Formasi
 
 ## 10. Penutup
 

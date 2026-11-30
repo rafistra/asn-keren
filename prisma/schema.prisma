@@ -448,3 +448,33 @@ model InfoRekrutmen {
   @@index([status, terbitAt])
   @@index([kategori, tanggalAcara])
 }
+
+// ───────────────────────── FRM ─────────────────────────
+
+model PeriodeFormasi {
+  id        String    @id @default(cuid())
+  nama      String
+  sumberUrl String
+  aktif     Boolean   @default(false)
+  imporAt   DateTime?
+  createdAt DateTime  @default(now())
+
+  formasi Formasi[]
+}
+
+model Formasi {
+  id           String         @id @default(cuid())
+  periodeId    String
+  periode      PeriodeFormasi @relation(fields: [periodeId], references: [id], onDelete: Cascade)
+  instansi     String
+  jabatan      String
+  jenjang      String
+  kualifikasi  String
+  provinsi     String
+  lokasi       String
+  jenisFormasi String
+  jumlah       Int
+
+  @@index([periodeId, instansi])
+  @@index([periodeId, provinsi])
+}
