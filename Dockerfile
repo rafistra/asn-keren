@@ -33,5 +33,8 @@ CMD ["node", "server.js"]
 # ── Worker tugas terjadwal (dan perintah migrasi/seed) ──
 FROM deps AS worker
 ENV NODE_ENV=production
+# Folder unggahan dengan pemilik yang sama seperti image app, agar volume `uploads` tetap bisa ditulis app
+# meskipun worker yang pertama kali memasangnya (dipakai `pnpm impor-konten`).
+RUN groupadd -r app && useradd -r -g app app && mkdir -p /data/uploads && chown app:app /data/uploads
 COPY . .
 CMD ["pnpm", "worker"]

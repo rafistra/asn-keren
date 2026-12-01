@@ -19,6 +19,8 @@ Untuk developer yang melanjutkan kode ASN Keren. Cara menjalankan lokal ada di [
 | `components/pola/` | Komponen state §2.4 PRD: kosong, memuat, error, konfirmasi, paginasi |
 | `components/cat/` | Komponen Layar CAT |
 | `content/` | Dokumen hukum (`legal/*.md`) dan FAQ |
+| `bahan/`, `scripts/impor-konten.ts`, `server/kon/impor-konten.ts`, `lib/impor-konten.ts` | Alat internal impor bahan konten (Markdown + gambar) dan contoh batch `bahan/contoh/` yang juga dipakai test |
+| `.claude/skills/olah-konten/` | Skill AI untuk mengolah materi PDF menjadi batch bahan |
 | `prisma/` | Skema, migrasi, seed produksi (`seed.ts`, `seed-konten.ts`), seed uji (`seed.test.ts`, `data-uji.ts`) |
 
 Alurnya selalu: halaman/komponen → `aksi.ts` (atau Route Handler) → `layanan.ts` → `lib/`. Komponen UI tidak berisi logika bisnis.

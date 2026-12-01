@@ -32,6 +32,11 @@ services:
     build: { context: ., target: worker }
     restart: unless-stopped
     env_file: .env
+    # Volume unggahan dipakai `pnpm impor-konten` untuk menyimpan gambar soal (docs/DEPLOY.md §3).
+    environment:
+      UPLOAD_DIR: /data/uploads
+    volumes:
+      - uploads:/data/uploads
     depends_on:
       db: { condition: service_healthy }
 

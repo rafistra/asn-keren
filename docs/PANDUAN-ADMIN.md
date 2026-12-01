@@ -45,7 +45,7 @@ Di **Bank Soal**, bagian **Topik**: tambah, ubah nama, atau hapus topik per subt
 4. **Unggah** lalu **Periksa**. Setiap baris berstatus Valid atau Error beserta alasannya. Centang **Tampilkan hanya error** untuk fokus ke baris bermasalah, lalu unduh baris error, perbaiki di Excel, dan impor ulang file itu saja.
 5. **Impor** hanya memasukkan baris Valid, semuanya sebagai **Draf**.
 
-Gambar tidak bisa diimpor lewat Excel. Tambahkan lewat editor soal setelah impor.
+Gambar dan tabel tidak bisa diimpor lewat Excel. Tambahkan lewat editor soal setelah impor, atau gunakan impor bahan (§12) yang membawa gambar dan tabel sekaligus.
 
 ### Menulis atau mengubah soal
 
@@ -153,3 +153,23 @@ Pedoman waktu (NFR-004). Sistem tidak memaksakannya, jadi Admin yang wajib memat
 ## 11. Dasbor
 
 **Dasbor** Admin menampilkan Total Pengguna, Premium Aktif, Konversi, grafik pendaftaran harian 30 hari, dan daftar **Perlu Tindakan**: jumlah Soal Draf, Bab modul Draf, dan Transaksi Belum Diklaim lebih dari 24 jam. Klik baris untuk membuka daftarnya.
+
+## 12. Impor bahan hasil olahan AI
+
+Untuk mengisi soal dan modul dalam jumlah besar dari materi PDF. Format dan aturan lengkap ada di [`bahan/README.md`](../bahan/README.md).
+
+1. Taruh PDF di `bahan/masuk/<batch>/`, mis. `bahan/masuk/2026-12-twk-pancasila/`.
+2. Di Claude Code, minta "olah batch 2026-12-twk-pancasila". AI menulis soal, bab, dan gambar ke `bahan/siap/<batch>/`, memverifikasinya, lalu menulis `LAPORAN.md`.
+3. Baca `LAPORAN.md`, terutama bagian **Perlu ditinjau lebih dulu**.
+4. Impor. Di komputer lokal:
+
+   ```bash
+   pnpm impor-konten bahan/siap/<batch> --admin <email-admin>
+   ```
+
+   Di server produksi, lihat [`DEPLOY.md` §3](DEPLOY.md#impor-bahan-konten).
+5. Semua hasil masuk sebagai **Draf**. Tinjau satu per satu di **Bank Soal** dan **Modul Belajar** dengan **Pratinjau**, perbaiki di editor bila perlu, lalu tayangkan.
+
+Bila ada berkas error, perbaiki berkasnya lalu jalankan perintah yang sama lagi. Berkas yang sudah diimpor otomatis dilewati. Setelah soal masuk aplikasi, perbaikan dilakukan lewat editor, bukan dengan mengimpor ulang.
+
+AI mempercepat produksi, tetapi **kebenaran kunci jawaban tetap tanggung jawab peninjau**. Jangan menayangkan soal yang belum dibaca.

@@ -50,3 +50,7 @@ next-env.d.ts
 /.next-e2e
 /.next-build
 /backup
+
+# bahan konten: materi sumber dan hasil olahan AI tidak masuk repo (bahan/README.md)
+/bahan/masuk
+/bahan/siap

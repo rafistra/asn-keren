@@ -55,6 +55,8 @@ Email verifikasi dan reset kata sandi bisa dibuka di Mailpit (http://localhost:8
 | `pnpm test:e2e` | Playwright end-to-end |
 | `pnpm check` | Typecheck + lint + Vitest. Wajib hijau sebelum commit |
 | `pnpm build` | Build produksi |
+| `pnpm impor-konten` | Impor batch soal dan bab modul dari `bahan/siap/` sebagai Draf (lihat `bahan/README.md`) |
+| `pnpm svg-ke-png` | Ubah gambar SVG buatan AI menjadi PNG berlatar putih |
 
 ## Dokumentasi
 
@@ -62,6 +64,7 @@ Email verifikasi dan reset kata sandi bisa dibuka di Mailpit (http://localhost:8
 |---|---|---|
 | [`docs/CHECKLIST-RILIS.md`](docs/CHECKLIST-RILIS.md) | Hal yang harus beres sebelum aplikasi dibuka untuk umum | Pemilik produk |
 | [`docs/PANDUAN-ADMIN.md`](docs/PANDUAN-ADMIN.md) | Cara mengisi soal, menyusun paket, mengklaim transaksi, dan tugas Admin lain | Admin, tim konten |
+| [`bahan/README.md`](bahan/README.md) | Mengolah materi PDF dengan AI menjadi soal dan modul, lalu mengimpornya | Admin, tim konten |
 | [`docs/DEPLOY.md`](docs/DEPLOY.md) | Pemasangan di VPS, pembaruan, rollback, backup, DNS email, pemecahan masalah | Pengelola server |
 | [`docs/PENGEMBANGAN.md`](docs/PENGEMBANGAN.md) | Struktur kode, aturan domain, cara menjalankan test, konvensi | Developer |
 | [`docs/PRD-asn-keren.md`](docs/PRD-asn-keren.md) | Kebutuhan produk: FR, aturan bisnis, copywriting final | Semua |

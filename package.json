@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "worker": "tsx scripts/worker.ts",
+    "impor-konten": "tsx scripts/impor-konten.ts",
+    "svg-ke-png": "tsx scripts/svg-ke-png.ts",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "db:migrate": "prisma migrate dev",
@@ -58,6 +60,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
+    "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/node-cron": "^3.0.11",

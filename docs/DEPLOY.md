@@ -88,6 +88,21 @@ docker compose up -d app worker
 
 Lakukan pembaruan yang membutuhkan downtime di jendela pemeliharaan (NFR-004) dan jadwalkan lewat kartu **Pemeliharaan** di `/admin` minimal 48 jam sebelumnya. Hindari masa beku SKD (19 Januari – 21 Februari 2027), kecuali perbaikan darurat keamanan. Konstanta jendela dan masa beku ada di `lib/pemeliharaan.ts`.
 
+### Impor bahan konten
+
+Batch dari `bahan/siap/` (lihat `bahan/README.md`) disalin ke VPS lalu diimpor lewat service `worker`, yang memasang volume unggahan yang sama dengan app:
+
+```bash
+# dari komputer lokal
+rsync -a --mkpath bahan/siap/<batch> deploy@<vps>:asn-keren/bahan/siap/
+
+# di VPS
+docker compose run --rm -v "$PWD/bahan/siap:/bahan:ro" worker pnpm impor-konten /bahan/<batch> --periksa
+docker compose run --rm -v "$PWD/bahan/siap:/bahan:ro" worker pnpm impor-konten /bahan/<batch> --admin <email-admin>
+```
+
+Semua hasil berstatus Draf. Hapus folder batch di VPS setelah impor selesai.
+
 ### Rollback
 
 Jika versi baru bermasalah, kembali ke commit sebelumnya:
