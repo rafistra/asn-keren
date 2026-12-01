@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   // Server e2e memakai folder build terpisah agar bisa berjalan bersama `pnpm dev`.
   distDir: process.env.NEXT_DIST_DIR || ".next",
   output: "standalone",
+  // Dev server boleh diakses lewat Cloudflare Quick Tunnel (`pnpm tunnel`). Hanya berlaku di `next dev`.
+  allowedDevOrigins: ["*.trycloudflare.com"],
   // Dokumen legal dibaca dari content/ saat runtime.
   outputFileTracingIncludes: { "/*": ["./content/**/*"] },
   serverExternalPackages: ["@node-rs/argon2", "exceljs", "sanitize-html"],

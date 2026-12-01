@@ -88,6 +88,16 @@ Nama test memuat kode FR/RB, mis. `it("FR-PKT-004: menolak nomor yang sudah dikl
 
 Signature = SHA-256 hex dari `amount + refId + message_id + LYNK_MERCHANT_KEY`. Struktur payload masih perkiraan (`tests/fixtures/lynk-webhook.json`, fungsi `parseLynkPayload()` di `lib/lynk.ts`). Kirim fixture ke server lokal dengan signature yang dihitung dari nilai di dalamnya, lalu periksa **Admin › Transaksi**. Setelah transaksi uji sungguhan, ganti fixture dan sesuaikan `parseLynkPayload()` (lihat [`CHECKLIST-RILIS.md`](CHECKLIST-RILIS.md)).
 
+### Membuka dev server ke internet (`pnpm tunnel`)
+
+`pnpm tunnel` menjalankan Cloudflare Quick Tunnel lewat Docker (tanpa akun Cloudflare) dan mencetak URL acak `https://<acak>.trycloudflare.com` yang meneruskan ke `localhost:3000`. Gunanya: mencoba di HP, memperlihatkan ke orang lain, atau menerima webhook Lynk.id uji di `<url>/api/webhooks/lynk`.
+
+- Jalankan `pnpm dev` dulu. Agar bisa login lewat URL tunnel, isi `AUTH_TRUSTED_ORIGINS=https://*.trycloudflare.com` di `.env` lalu jalankan ulang `pnpm dev`. Jangan isi variabel ini di produksi.
+- Tautan di email (verifikasi, reset) dan login Google tetap memakai `APP_URL` (`localhost`), jadi alur itu diuji dari komputer ini.
+- URL berubah setiap kali tunnel dijalankan dan mati saat perintahnya dihentikan (Ctrl+C).
+- Selama tunnel hidup, siapa pun yang tahu URL-nya bisa membuka aplikasi, termasuk login dengan akun uji (`admin@uji.local` / `Rahasia123`). Matikan tunnel setelah selesai.
+- Skripnya memakai protokol HTTP/2 (TCP 443) karena QUIC (UDP 7844) sering diblokir jaringan.
+
 ## 6. Uji beban
 
 `scripts/uji-beban.ts` mensimulasikan N peserta mengerjakan tryout bersamaan. Cara pakai dan hasil terakhir ada di [`DEPLOY.md` §10](DEPLOY.md#10-uji-beban-nfr-007).

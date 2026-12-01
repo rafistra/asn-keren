@@ -57,6 +57,7 @@ Email verifikasi dan reset kata sandi bisa dibuka di Mailpit (http://localhost:8
 | `pnpm build` | Build produksi |
 | `pnpm impor-konten` | Impor batch soal dan bab modul dari `bahan/siap/` sebagai Draf (lihat `bahan/README.md`) |
 | `pnpm svg-ke-png` | Ubah gambar SVG buatan AI menjadi PNG berlatar putih |
+| `pnpm tunnel` | Buka dev server ke internet lewat Cloudflare Quick Tunnel (lihat `docs/PENGEMBANGAN.md` §5) |
 
 ## Dokumentasi
 

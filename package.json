@@ -9,6 +9,7 @@
     "worker": "tsx scripts/worker.ts",
     "impor-konten": "tsx scripts/impor-konten.ts",
     "svg-ke-png": "tsx scripts/svg-ke-png.ts",
+    "tunnel": "docker run --rm --network host cloudflare/cloudflared:latest tunnel --no-autoupdate --protocol http2 --url http://localhost:3000",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "db:migrate": "prisma migrate dev",

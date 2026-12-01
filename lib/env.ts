@@ -10,6 +10,13 @@ export const env = {
   get APP_URL() {
     return opsional("APP_URL", "http://localhost:3000").replace(/\/$/, "");
   },
+  /** Origin tambahan yang dipercaya Better Auth, dipisah koma. Mis. `https://*.trycloudflare.com` untuk `pnpm tunnel`. */
+  get AUTH_TRUSTED_ORIGINS() {
+    return opsional("AUTH_TRUSTED_ORIGINS")
+      .split(",")
+      .map((o) => o.trim())
+      .filter(Boolean);
+  },
   get APP_TIMEZONE() {
     return opsional("APP_TIMEZONE", "Asia/Makassar");
   },

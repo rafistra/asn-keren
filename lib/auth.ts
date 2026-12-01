@@ -49,7 +49,7 @@ export const auth = betterAuth({
   appName: "ASN Keren",
   baseURL: env.APP_URL,
   secret: env.BETTER_AUTH_SECRET,
-  trustedOrigins: [env.APP_URL],
+  trustedOrigins: [env.APP_URL, ...env.AUTH_TRUSTED_ORIGINS],
   database: prismaAdapter(db, { provider: "postgresql" }),
   // Batas laju bawaan dimatikan; batas per email/akun ditegakkan di hooks (CLAUDE.md §10).
   rateLimit: { enabled: false },
