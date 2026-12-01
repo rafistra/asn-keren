@@ -4,6 +4,8 @@ Dibuat dari CLAUDE.md §11. Status: `[ ]` belum, `[~]` sedang dikerjakan, `[x]` 
 
 Mulai: 30-11-2026.
 
+> **Arsip.** Pembangunan selesai 30-11-2026. Status menuju rilis ada di [`CHECKLIST-RILIS.md`](CHECKLIST-RILIS.md).
+
 ## 0. Fondasi
 
 - [x] Proyek Next.js 16 + TypeScript strict + pnpm
@@ -145,7 +147,7 @@ Mulai: 30-11-2026.
 
 - 57 dari 57 FR (AUT 13, BRD 5, TRY 8, HSL 6, MDL 3, PKT 8, KON 9, INF 3, FRM 2) beserta aturan bisnisnya.
 - Test: **190 test Vitest** (20 berkas: unit + integrasi terhadap PostgreSQL uji, termasuk klaim bersamaan pada refId yang sama, satu sesi berjalan per peserta, batas 2 sesi login, dan penutupan sesi kedaluwarsa) dan **10 test Playwright** yang mencakup keempat alur inti CLAUDE.md §9. Semua lulus; `pnpm check` hijau.
-- Penutup: worker (`scripts/worker.ts`: tutup sesi tiap menit, kirim ulang email 1/5/15 menit, pengingat masa aktif 00.05 WITA), `Dockerfile` (image app dan worker, sudah diuji `docker build`), `docker-compose.yml` (2 replika app, worker, db, backup 14 hari, Caddy), `Caddyfile`, `docs/DEPLOY.md`, dan uji beban 500 peserta (`scripts/uji-beban.ts`; hasil di DEPLOY.md §9: simpan jawaban p95 121 ms, nol galat, dengan 2 replika).
+- Penutup: worker (`scripts/worker.ts`: tutup sesi tiap menit, kirim ulang email 1/5/15 menit, pengingat masa aktif 00.05 WITA), `Dockerfile` (image app dan worker, sudah diuji `docker build`), `docker-compose.yml` (2 replika app, worker, db, backup 14 hari, Caddy), `Caddyfile`, `docs/DEPLOY.md`, dan uji beban 500 peserta (`scripts/uji-beban.ts`; hasil di DEPLOY.md §10: simpan jawaban p95 121 ms, nol galat, dengan 2 replika).
 
 **Diuji manual / belum bisa diotomasi**
 

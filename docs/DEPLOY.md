@@ -2,7 +2,7 @@
 
 Panduan memasang ASN Keren di VPS dengan Docker Compose: `app` (Next.js), `worker` (tugas terjadwal), `db` (PostgreSQL 16), `backup` (pg_dump harian), dan `caddy` (reverse proxy dengan HTTPS otomatis).
 
-> Beberapa nilai masih menunggu keputusan pemilik produk (PRD Lampiran F): domain resmi, penyedia dan lokasi VPS, payload webhook Lynk.id, dan identitas pengelola untuk dokumen hukum. Semua nilai itu dibaca dari `.env`, sehingga tidak ada yang perlu diubah di kode.
+> Beberapa nilai masih menunggu keputusan pemilik produk (PRD Lampiran F): domain resmi, penyedia dan lokasi VPS, payload webhook Lynk.id, dan identitas pengelola untuk dokumen hukum. Domain dan alamat email dibaca dari `.env`, sehingga tidak perlu mengubah kode. Daftar lengkap yang harus beres sebelum rilis ada di [`CHECKLIST-RILIS.md`](CHECKLIST-RILIS.md).
 
 ## 1. Spesifikasi dan lokasi server
 
@@ -43,6 +43,16 @@ Isi `.env` produksi:
 | `EMAIL_BANTUAN`, `EMAIL_PRIVASI` | `bantuan@<DOMAIN>`, `privasi@<DOMAIN>` |
 | `LYNK_MERCHANT_KEY` | merchant key dari dashboard Lynk.id |
 | `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` | akun Admin pertama |
+| `APP_TIMEZONE` | biarkan `Asia/Makassar` |
+| `UPLOAD_DIR` | abaikan; `docker-compose.yml` menimpanya dengan `/data/uploads` (volume `uploads`) |
+
+Opsional (punya nilai bawaan):
+
+| Variabel | Bawaan | Keterangan |
+|---|---|---|
+| `POSTGRES_USER`, `POSTGRES_DB` | `asnkeren` | Bila diubah, sesuaikan juga `DATABASE_URL` |
+| `BACKUP_DIR` | `./backup` | Folder di VPS tempat hasil `pg_dump` disimpan |
+| `DB_POOL_MAX` | `30` | Koneksi basis data per proses. 2 replika app + worker = 90 koneksi, di bawah batas bawaan PostgreSQL (100). Turunkan bila menambah replika |
 
 ```bash
 # 5. Bangun dan jalankan basis data terlebih dahulu
@@ -77,6 +87,25 @@ docker compose up -d app worker
 ```
 
 Lakukan pembaruan yang membutuhkan downtime di jendela pemeliharaan (NFR-004) dan jadwalkan lewat kartu **Pemeliharaan** di `/admin` minimal 48 jam sebelumnya. Hindari masa beku SKD (19 Januari – 21 Februari 2027), kecuali perbaikan darurat keamanan. Konstanta jendela dan masa beku ada di `lib/pemeliharaan.ts`.
+
+### Rollback
+
+Jika versi baru bermasalah, kembali ke commit sebelumnya:
+
+```bash
+git log --oneline -5                 # cari commit terakhir yang baik
+git checkout <commit>
+docker compose build app worker
+docker compose up -d app worker
+```
+
+Migrasi basis data **tidak** ikut mundur. Jika versi yang dibatalkan membawa migrasi yang mengubah atau menghapus kolom, pulihkan backup yang diambil sebelum pembaruan (§4), atau perbaiki maju dengan migrasi baru. Karena itu, jalankan backup manual sebelum pembaruan yang membawa migrasi:
+
+```bash
+docker compose exec db pg_dump -U asnkeren asnkeren | gzip > backup/sebelum-update-$(date +%F-%H%M).sql.gz
+```
+
+Setelah masalah selesai, kembali ke `main` dengan `git checkout main`.
 
 ## 4. Backup dan pemulihan
 
@@ -138,7 +167,27 @@ Mengikuti UU 27/2022 dan PP 33/2026 (berlaku 16 Januari 2027):
 3. Dalam **3 × 24 jam** sejak kegagalan pelindungan data dipastikan, beri tahu peserta yang terdampak (email) dan lembaga pengawas sesuai ketentuan, berisi data yang terungkap, waktu dan cara kejadian, serta upaya penanganan.
 4. Catat kronologi dan perbaikan, lalu tinjau ulang konfigurasi keamanan.
 
-## 9. Uji beban (NFR-007)
+## 9. Pemecahan masalah
+
+| Gejala | Periksa | Penyebab umum |
+|---|---|---|
+| Situs tidak bisa dibuka atau sertifikat tidak valid | `docker compose logs caddy` | DNS belum mengarah ke IP VPS, port 80/443 tertutup firewall, atau `DOMAIN` di `.env` salah. Let's Encrypt membatasi percobaan; perbaiki DNS dulu, lalu `docker compose restart caddy` |
+| 502 Bad Gateway | `docker compose ps`, `docker compose logs app` | Container app gagal start: biasanya `DATABASE_URL` salah atau migrasi belum dijalankan |
+| Email tidak sampai | `docker compose logs worker \| grep "\[email\]"`, tabel `EmailKeluar` | Kredensial SMTP salah, port salah (465 TLS / 587 STARTTLS), atau masuk spam karena SPF/DKIM/DMARC belum benar (§5) |
+| Peserta sudah bayar, transaksi tidak muncul di Admin | `docker compose logs app \| grep "\[lynk\]"` | `signature tidak cocok` (401): `LYNK_MERCHANT_KEY` beda dengan dashboard Lynk.id. `payload tidak dikenali` (400): struktur payload berubah, sesuaikan `parseLynkPayload()` di `lib/lynk.ts`. Tidak ada log sama sekali: URL webhook di dashboard Lynk.id salah. Transaksi hanya tercatat lewat webhook, jadi klaim manual Admin pun menunggu sampai webhook berhasil masuk |
+| Masuk dengan Google gagal (`redirect_uri_mismatch`) | Google Cloud Console | Redirect URI tidak persis `https://<DOMAIN>/api/auth/callback/google`, atau `APP_URL` tidak memakai `https://` |
+| Semua peserta tiba-tiba keluar | Riwayat perubahan `.env` | `BETTER_AUTH_SECRET` berubah. Ini memang mengakhiri semua sesi |
+| Gambar soal hilang setelah deploy ulang | `docker volume ls` | Volume `uploads` terhapus (mis. `docker compose down -v`). Pulihkan dari arsip unggahan (§4). Jangan pernah memakai `down -v` di produksi |
+| Sesi tryout tidak tertutup saat waktu habis | `docker compose logs worker` | Worker mati. Sesi tetap ditutup saat peserta membukanya, tetapi hasil dan ranking tertunda sampai worker jalan lagi |
+| Disk penuh | `df -h`, `du -sh backup` | Backup tidak terhapus (cek log service `backup`) atau log Docker membesar (`docker system prune` untuk image lama) |
+
+Basis data bisa diperiksa langsung dengan:
+
+```bash
+docker compose exec db psql -U asnkeren -d asnkeren
+```
+
+## 10. Uji beban (NFR-007)
 
 Lihat `scripts/uji-beban.ts`. Jalankan terhadap salinan produksi (bukan produksi aktif):
 
