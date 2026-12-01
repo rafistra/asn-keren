@@ -27,7 +27,7 @@ export type DataSesiCat = {
   batasWaktu: string;
   waktuServer: string;
   soalTerakhir: number;
-  soal: { nomor: number; soalId: number; subtes: string; teks: string; opsi: { label: string; teks: string; gambar: string | null }[] }[];
+  soal: { nomor: number; soalId: number; subtes: string; teks: string; opsi: { label: string; teks: string; html: string | null; gambar: string | null }[] }[];
   jawaban: Record<string, { opsi: string | null; ragu: boolean }>;
 };
 

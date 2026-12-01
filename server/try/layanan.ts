@@ -2,6 +2,7 @@
 import { randomBytes } from "node:crypto";
 import { bolehAkses, type PenggunaAkses } from "@/lib/akses";
 import { db } from "@/lib/db";
+import { teksOpsiKeHtml } from "@/lib/rumus";
 import { Prisma } from "@/lib/generated/prisma/client";
 import { hitungSkor, type SoalNilai } from "@/lib/penilaian";
 import { teksHalangMulai } from "@/lib/pemeliharaan";
@@ -181,7 +182,7 @@ export async function tutupSesiKedaluwarsa(sekarang = new Date()) {
 // ───────────── Layar CAT (FR-TRY-003..006) ─────────────
 // Data soal satu paket sama untuk semua peserta; di-cache singkat agar lonjakan 500 peserta
 // tidak memuat ulang 110 soal dari basis data untuk setiap orang (NFR-007).
-type SoalCat = { nomor: number; soalId: number; subtes: SubtesT; teks: string; opsi: { label: string; teks: string; gambar: string | null }[] };
+type SoalCat = { nomor: number; soalId: number; subtes: SubtesT; teks: string; opsi: { label: string; teks: string; html: string | null; gambar: string | null }[] };
 const cacheSoal = new Map<string, { waktu: number; soal: SoalCat[] }>();
 const CACHE_SOAL_MS = 60_000;
 
@@ -194,7 +195,8 @@ async function soalPaketCat(paketId: string): Promise<SoalCat[]> {
     // Hanya kolom yang aman dikirim ke klien: tanpa isKunci, bobot, dan pembahasan.
     select: { soalId: true, soal: { select: { subtes: true, teks: true, opsi: { orderBy: { label: "asc" }, select: { label: true, teks: true, gambar: true } } } } },
   });
-  const soal = ps.map((x, i) => ({ nomor: i + 1, soalId: x.soalId, subtes: x.soal.subtes, teks: x.soal.teks, opsi: x.soal.opsi }));
+  // Rumus di teks opsi dirender di server, sehingga KaTeX tidak perlu dikirim ke Layar CAT.
+  const soal = ps.map((x, i) => ({ nomor: i + 1, soalId: x.soalId, subtes: x.soal.subtes, teks: x.soal.teks, opsi: x.soal.opsi.map((o) => ({ ...o, html: teksOpsiKeHtml(o.teks) })) }));
   cacheSoal.set(paketId, { waktu: Date.now(), soal });
   return soal;
 }

@@ -2,6 +2,7 @@
 import { z } from "zod";
 import { catatAudit } from "@/lib/audit";
 import { db } from "@/lib/db";
+import { galatRumusHtml } from "@/lib/rumus";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { htmlKosong, sanitasiHtml } from "@/lib/sanitasi";
 import { PER_HALAMAN } from "@/lib/paginasi";
@@ -82,6 +83,8 @@ export async function simpanInfo(adminId: string, id: string | null, input: unkn
   const v = p.data;
   const isi = sanitasiHtml(v.isi);
   if (htmlKosong(isi)) return { ok: false as const, field: "isi", pesan: "Isi wajib diisi." };
+  const rumus = galatRumusHtml(isi);
+  if (rumus) return { ok: false as const, field: "isi", pesan: rumus };
   if (await db.infoRekrutmen.findFirst({ where: { slug: v.slug, ...(id ? { id: { not: id } } : {}) } })) return { ok: false as const, field: "slug", pesan: PESAN_SLUG_INFO };
   const lama = id ? await db.infoRekrutmen.findUnique({ where: { id } }) : null;
   if (id && !lama) return { ok: false as const, field: "", pesan: "Info tidak ditemukan." };

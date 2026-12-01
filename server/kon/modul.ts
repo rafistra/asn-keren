@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { catatAudit } from "@/lib/audit";
 import { db } from "@/lib/db";
+import { galatRumusHtml } from "@/lib/rumus";
 import { hitungKata, htmlKosong, sanitasiHtml } from "@/lib/sanitasi";
 import { SUBTES, type SubtesT } from "@/lib/soal";
 
@@ -45,6 +46,8 @@ export async function simpanBab(adminId: string, id: string | null, input: unkno
   const v = p.data;
   const isi = sanitasiHtml(v.isi);
   if (htmlKosong(isi)) return { ok: false as const, field: "isi", pesan: "Isi wajib diisi." };
+  const rumus = galatRumusHtml(isi);
+  if (rumus) return { ok: false as const, field: "isi", pesan: rumus };
   const topik = await db.topik.findUnique({ where: { id: v.topikId } });
   if (!topik || topik.subtes !== v.subtes) return { ok: false as const, field: "topikId", pesan: "Topik tidak sesuai subtes." };
   const bentrok = await db.babModul.findFirst({ where: { slug: v.slug, ...(id ? { id: { not: id } } : {}) } });

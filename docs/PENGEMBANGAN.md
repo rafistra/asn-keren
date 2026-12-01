@@ -16,6 +16,7 @@ Untuk developer yang melanjutkan kode ASN Keren. Cara menjalankan lokal ada di [
 | `server/<modul>/aksi.ts` | Server Actions: cek sesi dan peran, validasi Zod, lalu memanggil layanan |
 | `server/tugas.ts` | Fungsi tugas terjadwal, dipanggil `scripts/worker.ts` |
 | `lib/` | Fungsi murni dan infrastruktur: `akses`, `penilaian`, `ranking`, `waktu`, `lynk`, `sanitasi`, `email`, `db`, `auth` |
+| `lib/rumus.ts` | Rumus LaTeX → MathML (KaTeX): validasi, pengisian MathML saat sanitasi, rumus `$…$` di teks opsi |
 | `components/pola/` | Komponen state §2.4 PRD: kosong, memuat, error, konfirmasi, paginasi |
 | `components/cat/` | Komponen Layar CAT |
 | `content/` | Dokumen hukum (`legal/*.md`) dan FAQ |

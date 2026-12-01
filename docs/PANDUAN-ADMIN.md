@@ -53,6 +53,8 @@ Gambar dan tabel tidak bisa diimpor lewat Excel. Tambahkan lewat editor soal set
 
 - Teks soal dan pembahasan memakai editor teks kaya. Opsi berupa teks biasa dengan gambar opsional (JPG, PNG, atau WebP, maksimal 1 MB).
 - **Tampilkan Pratinjau** menampilkan soal seperti di Layar CAT, dalam mode terang dan gelap.
+- **Rumus** (pecahan bertingkat, akar, pangkat): klik tombol **Σ** (Sisipkan rumus) di bilah alat teks soal, pembahasan, atau modul. Tulis rumus dengan LaTeX atau klik templat (Pecahan, Pecahan campuran, Pangkat, Akar, dll.); pratinjaunya tampil langsung. Centang **Tampilkan di baris sendiri** untuk rumus panjang. Klik rumus yang sudah ada untuk mengubah atau menghapusnya.
+- **Rumus di opsi**: tulis di antara tanda `$`, mis. `$1\frac{1}{4}$`. Hasilnya terlihat di Pratinjau. Tanda dolar biasa ditulis `\$`.
 - **Simpan Draf** menyimpan tanpa menayangkan. **Simpan & Tayangkan** membuat soal bisa dipakai di paket.
 
 Batasan:

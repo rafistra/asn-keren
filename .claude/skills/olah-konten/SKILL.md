@@ -44,6 +44,7 @@ Umum:
 - Hindari opsi "semua benar" atau "semua salah", serta pola kunci yang bisa ditebak. Sebar kunci TWK/TIU kira-kira merata di A–E dalam satu batch.
 - Pembahasan menjelaskan mengapa kunci benar **dan** mengapa pengecoh utama salah. Untuk TKP, jelaskan urutan bobotnya.
 - Data berbentuk tabel ditulis sebagai tabel Markdown. Gambar mengikuti bagian 6.
+- Pecahan, pecahan campuran, akar, pangkat, dan persamaan ditulis sebagai **rumus LaTeX** (`$\frac{3}{4}$`, `$1\frac{1}{4}$`, `$\sqrt{1369}$`, `$x^{2}$`), termasuk di opsi. Jangan menulis pecahan campuran sebagai `1 1/4` karena bisa terbaca `11/4`. Bilangan, persen, uang, dan satuan biasa tetap teks. Rumus panjang di pembahasan ditulis sebagai blok `$$`. Aturan lengkap di `bahan/README.md` bagian Rumus.
 
 TWK:
 

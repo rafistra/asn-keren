@@ -8,6 +8,7 @@ import { ImagePlusIcon, Loader2Icon, XIcon } from "lucide-react";
 import { EditorKaya } from "@/components/admin/EditorKaya";
 import { unggahGambar } from "@/components/admin/unggah-klien";
 import { HtmlAman, KepalaSoal, OpsiCat, OpsiPembahasan } from "@/components/cat/TampilanSoal";
+import { isiRumus, teksOpsiKeHtml } from "@/lib/rumus";
 import { DialogKonfirmasi } from "@/components/pola/DialogKonfirmasi";
 import { Pilih } from "@/components/pola/Pilih";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
@@ -240,6 +241,9 @@ export function EditorSoal({ topik, awal }: { topik: { id: string; nama: string;
               </div>
             ))}
             {galat.kunci || galat.bobot ? <p className="type-small text-danger">{galat.kunci ?? galat.bobot}</p> : null}
+            <p className="type-small text-text-muted">
+              Rumus di opsi ditulis di antara tanda $, mis. <code>{"$\\frac{2}{5}$"}</code>. Hasilnya terlihat di Pratinjau.
+            </p>
           </fieldset>
           <div className="flex flex-col gap-2" data-galat={!!galat.pembahasan}>
             <Label htmlFor="pembahasan">Pembahasan</Label>
@@ -262,15 +266,15 @@ export function EditorSoal({ topik, awal }: { topik: { id: string; nama: string;
               </div>
               <div className={cn(temaPra, "flex flex-col gap-4 rounded-lg border border-border bg-background p-4 text-text")}>
                 <KepalaSoal nomor={1} subtes={subtes} />
-                <HtmlAman html={teks || "<p>Teks soal…</p>"} className="type-question" />
+                <HtmlAman html={isiRumus(teks) || "<p>Teks soal…</p>"} className="type-question" />
                 {pratinjau === "cat" ? (
-                  <OpsiCat nama="pratinjau" opsi={opsi.map((o) => ({ ...o, teks: o.teks || "…" }))} dipilih={null} />
+                  <OpsiCat nama="pratinjau" opsi={opsi.map((o) => ({ ...o, teks: o.teks || "…", html: teksOpsiKeHtml(o.teks) }))} dipilih={null} />
                 ) : (
                   <>
-                    <OpsiPembahasan opsi={opsi.map((o) => ({ ...o, teks: o.teks || "…" }))} jawaban={null} subtes={subtes} kunci={kunci} bobot={bobot} tampilkanKunci />
+                    <OpsiPembahasan opsi={opsi.map((o) => ({ ...o, teks: o.teks || "…", html: teksOpsiKeHtml(o.teks) }))} jawaban={null} subtes={subtes} kunci={kunci} bobot={bobot} tampilkanKunci />
                     <div className="rounded-md border border-border bg-surface p-4">
                       <p className="mb-2 font-semibold">Pembahasan</p>
-                      <HtmlAman html={pembahasan || "<p>…</p>"} />
+                      <HtmlAman html={isiRumus(pembahasan) || "<p>…</p>"} />
                     </div>
                   </>
                 )}

@@ -7,11 +7,12 @@ import path from "node:path";
 import { catatAudit } from "@/lib/audit";
 import { db } from "@/lib/db";
 import { bacaBab, bacaSoal, daftarGambar, gantiGambar, markdownKeHtml, type BabMentah, type SoalMentah } from "@/lib/impor-konten";
+import { galatRumusHtml, rumusKeTeks } from "@/lib/rumus";
 import { htmlKosong, sanitasiHtml } from "@/lib/sanitasi";
 import { skemaSoal, type SubtesT } from "@/lib/soal";
 import { simpanGambar, validasiGambar } from "@/lib/unggah";
 import { simpanBab, skemaBab, slugify } from "./modul";
-import { simpanSoal } from "./soal";
+import { galatRumusSoal, simpanSoal } from "./soal";
 
 export const AKSI_IMPOR = "IMPOR_KONTEN";
 
@@ -42,7 +43,7 @@ async function daftarMd(dir: string): Promise<string[]> {
 }
 
 const teksPolos = (s: string) =>
-  s
+  rumusKeTeks(s)
     .replace(/<[^>]+>/g, " ")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/[*_`#>|]/g, " ")
@@ -174,6 +175,7 @@ export async function prosesBatch(folder: string, opsi: { adminId: string | null
       if (!v.success) h.pesan.push(...v.error.issues.map((i) => i.message));
       if (htmlKosong(sanitasiHtml(input.teks))) h.pesan.push("teks soal kosong setelah dibersihkan");
       if (htmlKosong(sanitasiHtml(input.pembahasan))) h.pesan.push("pembahasan kosong setelah dibersihkan");
+      h.pesan.push(...galatRumusSoal(sanitasiHtml(input.teks), sanitasiHtml(input.pembahasan), input.opsi).map((g) => (g.field === "teks" ? `soal: ${g.pesan}` : g.field === "pembahasan" ? `pembahasan: ${g.pesan}` : g.pesan)));
       if (b.gambar.size === 0) {
         const serupa = await soalSerupa(s.subtes, input.teks);
         if (serupa) h.peringatan.push(`teks sama dengan soal #${serupa} di bank soal`);
@@ -183,6 +185,8 @@ export async function prosesBatch(folder: string, opsi: { adminId: string | null
       const v = skemaBab.safeParse(input);
       if (!v.success) h.pesan.push(...v.error.issues.map((i) => i.message));
       if (htmlKosong(sanitasiHtml(input.isi))) h.pesan.push("isi bab kosong setelah dibersihkan");
+      const rumus = galatRumusHtml(sanitasiHtml(input.isi));
+      if (rumus) h.pesan.push(rumus);
       if (slugBatch.has(input.slug)) h.pesan.push(`slug "${input.slug}" sama dengan ${slugBatch.get(input.slug)}`);
       else if (await db.babModul.findUnique({ where: { slug: input.slug }, select: { id: true } })) h.pesan.push(`slug "${input.slug}" sudah dipakai bab lain; isi "slug" di frontmatter`);
       slugBatch.set(input.slug, d.relatif);

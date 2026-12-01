@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { EditorContent, Node, mergeAttributes, useEditor, type Editor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Image from "@tiptap/extension-image";
 import { Table, TableCell, TableHeader, TableRow } from "@tiptap/extension-table";
+import { Mathematics } from "@tiptap/extension-mathematics";
 import {
   BoldIcon,
   Heading2Icon,
@@ -13,11 +14,13 @@ import {
   ItalicIcon,
   ListIcon,
   ListOrderedIcon,
+  SigmaIcon,
   SquareDashedIcon,
   TableIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { DialogRumus, type IsianRumus } from "./DialogRumus";
 import { unggahGambar } from "./unggah-klien";
 
 /** Kotak "Contoh Soal" di materi modul (FR-MDL-002). */
@@ -46,7 +49,7 @@ function Tombol({ aktif, label, onClick, children }: { aktif?: boolean; label: s
   );
 }
 
-function BilahAlat({ editor, lengkap }: { editor: Editor; lengkap: boolean }) {
+function BilahAlat({ editor, lengkap, onRumus }: { editor: Editor; lengkap: boolean; onRumus: () => void }) {
   const file = useRef<HTMLInputElement>(null);
   return (
     <div className="flex flex-wrap gap-1 border-b border-border p-1" role="toolbar" aria-label="Format teks">
@@ -77,6 +80,9 @@ function BilahAlat({ editor, lengkap }: { editor: Editor; lengkap: boolean }) {
       </Tombol>
       <Tombol label="Sisipkan gambar" onClick={() => file.current?.click()}>
         <ImageIcon className="size-4" />
+      </Tombol>
+      <Tombol label="Sisipkan rumus" onClick={onRumus}>
+        <SigmaIcon className="size-4" />
       </Tombol>
       {lengkap ? (
         <Tombol label="Kotak Contoh Soal" aktif={editor.isActive("contohSoal")} onClick={() => editor.chain().focus().toggleWrap("contohSoal").run()}>
@@ -120,6 +126,7 @@ export function EditorKaya({
   invalid?: boolean;
   label: string;
 }) {
+  const [rumus, setRumus] = useState<IsianRumus | null>(null);
   const editor = useEditor({
     immediatelyRender: false,
     extensions: [
@@ -130,6 +137,12 @@ export function EditorKaya({
       TableHeader,
       TableCell,
       ContohSoal,
+      // Rumus LaTeX (lib/rumus.ts). Klik rumus untuk mengubah atau menghapusnya.
+      Mathematics.configure({
+        katexOptions: { output: "mathml", throwOnError: false },
+        inlineOptions: { onClick: (node, pos) => setRumus({ latex: node.attrs.latex, blok: false, pos }) },
+        blockOptions: { onClick: (node, pos) => setRumus({ latex: node.attrs.latex, blok: true, pos }) },
+      }),
     ],
     content: nilai,
     editorProps: {
@@ -150,8 +163,25 @@ export function EditorKaya({
         invalid && "border-destructive",
       )}
     >
-      {editor ? <BilahAlat editor={editor} lengkap={lengkap} /> : null}
+      {editor ? <BilahAlat editor={editor} lengkap={lengkap} onRumus={() => setRumus({ latex: "", blok: false })} /> : null}
       <EditorContent editor={editor} />
+      <DialogRumus
+        isian={rumus}
+        onTutup={() => setRumus(null)}
+        onSimpan={(r) => {
+          if (!editor) return;
+          const c = editor.chain().focus();
+          if (r.pos === undefined) (r.blok ? c.insertBlockMath({ latex: r.latex }) : c.insertInlineMath({ latex: r.latex })).run();
+          else (r.blok ? c.updateBlockMath({ latex: r.latex, pos: r.pos }) : c.updateInlineMath({ latex: r.latex, pos: r.pos })).run();
+          setRumus(null);
+        }}
+        onHapus={() => {
+          if (!editor || !rumus || rumus.pos === undefined) return;
+          const c = editor.chain().focus();
+          (rumus.blok ? c.deleteBlockMath({ pos: rumus.pos }) : c.deleteInlineMath({ pos: rumus.pos })).run();
+          setRumus(null);
+        }}
+      />
     </div>
   );
 }

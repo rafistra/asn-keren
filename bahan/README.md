@@ -72,6 +72,7 @@ Aturan:
 | `sumber` | Opsional, hanya catatan. Tidak diimpor |
 | `## Opsi` | Tepat 5 baris `A.` sampai `E.`, berurutan. Teks opsi wajib dan berupa teks biasa |
 | Bobot TKP | Tulis di depan teks opsi: `A. [3] teks`. Bobot 1–5 masing-masing dipakai tepat sekali |
+| Rumus di opsi | Tulis di antara tanda `$`: `D. $1\frac{1}{4}$`. Lihat bagian Rumus |
 | Gambar opsi | Satu gambar per opsi, di baris yang sama atau baris berikutnya: `A. Titik di kiri atas ![alt](../gambar/x-a.png)`. Teks opsi tetap wajib, cukup keterangan singkat |
 | `## Pembahasan` | Wajib |
 
@@ -98,6 +99,20 @@ Kotak "Contoh Soal" di modul.
 ```
 
 `judul` maksimal 100 karakter. `slug` opsional; bila kosong dibuat dari judul dan harus unik. Estimasi waktu baca dihitung otomatis.
+
+## Rumus
+
+Rumus ditulis dengan LaTeX dan tampil sebagai rumus matematika sungguhan (pecahan bertingkat, akar, pangkat) di soal, opsi, pembahasan, dan modul.
+
+| Penulisan | Hasil |
+|---|---|
+| `$\frac{3}{4}$` di tengah kalimat atau di opsi | Rumus sebaris |
+| `$$` di baris sendiri, rumus, lalu `$$` di baris sendiri | Rumus di baris tersendiri, rata tengah |
+| `\$` | Tanda dolar biasa |
+
+Contoh yang sering dipakai: `\frac{a}{b}` (pecahan), `1\frac{1}{4}` (pecahan campuran), `x^{2}` (pangkat), `\sqrt{1369}` (akar), `\sqrt[3]{27}` (akar pangkat tiga), `\times`, `\div`, `\le`, `\ge`, `\ne`, `\pi`.
+
+Kapan memakai rumus: pecahan, akar, pangkat, dan persamaan. Bilangan dan satuan biasa (`125`, `Rp288.000`, `37,5%`, `48 km/jam`) tetap ditulis sebagai teks. Rumus yang tidak valid atau memakai perintah yang tidak diizinkan (mis. `\href`) dilaporkan saat `--periksa`.
 
 ## Gambar
 

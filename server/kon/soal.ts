@@ -2,6 +2,7 @@ import { catatAudit } from "@/lib/audit";
 import { db } from "@/lib/db";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { BATAS_IMPOR, bacaXlsx, KOLOM_IMPOR, PESAN_BATAS_FILE, validasiBaris, type HasilBaris, type PetaTopik } from "@/lib/impor-soal";
+import { galatRumusHtml, galatRumusTeks, rumusKeTeks } from "@/lib/rumus";
 import { htmlKosong, sanitasiHtml, teksKeHtml } from "@/lib/sanitasi";
 import { normalisasiOpsi, skemaSoal, SUBTES, type SubtesT } from "@/lib/soal";
 import { PER_HALAMAN } from "@/lib/paginasi";
@@ -44,7 +45,7 @@ export async function daftarSoal(f: FilterSoal) {
 }
 
 export function cuplikan(html: string, n = 80) {
-  const t = html.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
+  const t = rumusKeTeks(html).replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
   return t.length > n ? t.slice(0, n) + "…" : t;
 }
 
@@ -66,6 +67,20 @@ export async function ambilSoal(id: number) {
 
 type Galat = { field: string; pesan: string };
 
+/** Rumus LaTeX di teks soal, pembahasan, dan opsi (`$…$`) harus valid. */
+export function galatRumusSoal(teks: string, pembahasan: string, opsi: { label: string; teks: string }[]): Galat[] {
+  const galat: Galat[] = [];
+  const t = galatRumusHtml(teks);
+  if (t) galat.push({ field: "teks", pesan: t });
+  const p = galatRumusHtml(pembahasan);
+  if (p) galat.push({ field: "pembahasan", pesan: p });
+  [...opsi].sort((a, b) => a.label.localeCompare(b.label)).forEach((o, i) => {
+    const g = galatRumusTeks(o.teks);
+    if (g) galat.push({ field: `opsi.${i}`, pesan: `Opsi ${o.label}: ${g}` });
+  });
+  return galat;
+}
+
 /** FR-KON-004: simpan soal sebagai Draf atau Tayang. */
 export async function simpanSoal(adminId: string, id: number | null, input: unknown, tayangkan: boolean) {
   const p = skemaSoal.safeParse(input);
@@ -79,6 +94,7 @@ export async function simpanSoal(adminId: string, id: number | null, input: unkn
   const pembahasan = sanitasiHtml(v.pembahasan);
   if (htmlKosong(teks)) galat.push({ field: "teks", pesan: "Teks Soal wajib diisi." });
   if (htmlKosong(pembahasan)) galat.push({ field: "pembahasan", pesan: "Pembahasan wajib diisi." });
+  galat.push(...galatRumusSoal(teks, pembahasan, v.opsi));
   const topik = await db.topik.findUnique({ where: { id: v.topikId } });
   if (!topik || topik.subtes !== v.subtes) galat.push({ field: "topikId", pesan: "Topik tidak sesuai subtes." });
   const opsi = normalisasiOpsi(v.subtes, v.opsi).map((o) => ({ ...o, gambar: o.gambar && /^\/uploads\/[a-f0-9]{32}\.(jpg|png|webp)$/.test(o.gambar) ? o.gambar : null }));

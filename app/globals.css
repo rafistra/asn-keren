@@ -278,6 +278,29 @@
     color: var(--color-primary);
     text-decoration: underline;
   }
+  /* Rumus MathML (lib/rumus.ts). Warna mengikuti teks, sehingga otomatis benar di mode gelap. */
+  .konten-kaya math,
+  .teks-opsi math {
+    font-family: math;
+    font-size: 1.1em;
+  }
+  .konten-kaya div[data-type="block-math"] {
+    margin: var(--space-3) 0;
+    overflow-x: auto;
+  }
+  .tiptap-mathematics-render--editable {
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    padding: 0 var(--space-1);
+  }
+  .tiptap-mathematics-render--editable:hover {
+    background: var(--color-surface);
+    outline: 1px solid var(--color-border);
+  }
+  .inline-math-error,
+  .block-math-error {
+    color: var(--color-danger);
+  }
   .konten-kaya img {
     max-width: 100%;
     height: auto;

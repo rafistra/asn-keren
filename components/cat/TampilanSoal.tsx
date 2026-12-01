@@ -1,7 +1,12 @@
 import { CheckIcon, XIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export type OpsiTampil = { label: string; teks: string; gambar?: string | null };
+/** `html`: teks opsi berumus yang sudah dirender di server (lib/rumus.ts); null bila teks biasa. */
+export type OpsiTampil = { label: string; teks: string; html?: string | null; gambar?: string | null };
+
+function TeksOpsi({ o }: { o: OpsiTampil }) {
+  return o.html ? <span className="teks-opsi" dangerouslySetInnerHTML={{ __html: o.html }} /> : <>{o.teks}</>;
+}
 
 /** Konten HTML soal yang sudah disanitasi di server. */
 export function HtmlAman({ html, className }: { html: string; className?: string }) {
@@ -45,7 +50,7 @@ export function OpsiCat({ opsi, dipilih, onPilih, nama }: { opsi: OpsiTampil[]; 
             </span>
             <span className="min-w-0 flex-1 pt-0.5">
               <span className="sr-only">{o.label}. </span>
-              {o.teks}
+              <TeksOpsi o={o} />
               {o.gambar ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={o.gambar} alt={`Gambar opsi ${o.label}`} className="mt-2 max-h-48 rounded-md" />
@@ -102,7 +107,7 @@ export function OpsiPembahasan({
             </span>
             <span className="min-w-0 flex-1 pt-0.5">
               <span className="sr-only">{o.label}. </span>
-              {o.teks}
+              <TeksOpsi o={o} />
               {o.gambar ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={o.gambar} alt={`Gambar opsi ${o.label}`} className="mt-2 max-h-48 rounded-md" />

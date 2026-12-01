@@ -2,6 +2,7 @@
 // Satu berkas Markdown per soal (`soal/*.md`) atau per bab modul (`bab/*.md`).
 // Spesifikasi lengkap: bahan/README.md.
 import { marked } from "marked";
+import { lindungiRumusMarkdown } from "@/lib/rumus";
 import { LABEL_OPSI, SUBTES, type LabelOpsi, type SubtesT } from "@/lib/soal";
 
 export type MetaBerkas = Record<string, string>;
@@ -168,11 +169,12 @@ export function bacaBab(isi: string): Hasil<BabMentah> {
 
 /**
  * Markdown → HTML. Blok `:::contoh-soal … :::` menjadi kotak "Contoh Soal" modul (FR-KON-007).
+ * Rumus `$…$` (sebaris) dan `$$…$$` (baris sendiri) menjadi elemen rumus (lib/rumus.ts).
  * Hasilnya tetap harus disanitasi (`sanitasiHtml`) sebelum disimpan.
  */
 export function markdownKeHtml(md: string): string {
-  const potongan = md.split(/^:::contoh-soal[ \t]*\n([\s\S]*?)^:::[ \t]*$/m);
-  return potongan
-    .map((p, i) => (i % 2 === 1 ? `<div class="contoh-soal">${marked.parse(p, { async: false, gfm: true })}</div>` : marked.parse(p, { async: false, gfm: true })))
-    .join("");
+  const r = lindungiRumusMarkdown(md);
+  const parse = (p: string) => marked.parse(p, { async: false, gfm: true });
+  const potongan = r.md.split(/^:::contoh-soal[ \t]*\n([\s\S]*?)^:::[ \t]*$/m);
+  return r.pulihkan(potongan.map((p, i) => (i % 2 === 1 ? `<div class="contoh-soal">${parse(p)}</div>` : parse(p))).join(""));
 }

@@ -1,6 +1,7 @@
 // Hasil, Pembahasan & Ranking (Bab 6 PRD).
 import { bolehAkses, type PenggunaAkses } from "@/lib/akses";
 import { db } from "@/lib/db";
+import { teksOpsiKeHtml } from "@/lib/rumus";
 import { BATAS_TABEL_RANKING, samarkanNama, urutkanRanking, type BarisRanking } from "@/lib/ranking";
 import type { SubtesT } from "@/lib/soal";
 import { PER_HALAMAN } from "@/lib/paginasi";
@@ -122,7 +123,7 @@ export async function ambilPembahasan(user: Pengguna, sesiId: string) {
       soalId: so.id,
       subtes: so.subtes as SubtesT,
       teks: so.teks,
-      opsi: so.opsi.map((o) => ({ label: o.label, teks: o.teks, gambar: o.gambar })),
+      opsi: so.opsi.map((o) => ({ label: o.label, teks: o.teks, html: teksOpsiKeHtml(o.teks), gambar: o.gambar })),
       jawaban,
       ragu: Boolean(j?.ragu),
       status,
